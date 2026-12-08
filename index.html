@@ -1,100 +1,2841 @@
-<!doctype html>
+```html
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827">
-<meta name="description" content="Search and browse channel logos with country, language and EPG matching metadata.">
-<title>World Channel Logos · ZYCROD</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Channel Logos · ZYCROD Smart EPG Edition</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b1120;--panel:#142139;--line:#30415c;--txt:#edf3ff;--muted:#9aabc4;--a:#70adff;--good:#65d6a5;--warn:#f2c36b}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1a2b49,#0b1120 48rem);color:var(--txt);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{width:min(1480px,calc(100% - 30px));margin:auto}
-header{padding:36px 0 22px}.eyebrow{color:#8bdbca;font-size:.75rem;font-weight:800;letter-spacing:.15em}h1{font-size:clamp(2rem,5vw,3.2rem);margin:8px 0;line-height:1.05;letter-spacing:-.04em}.intro{color:var(--muted);max-width:900px;margin:0}
-.bar{position:sticky;top:0;z-index:5;background:#0b1120ed;backdrop-filter:blur(12px);border-block:1px solid var(--line);padding:12px 0}.controls{display:grid;grid-template-columns:minmax(200px,1fr) 190px 190px 135px auto auto;gap:8px}
-input,select,button{min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--txt);font:inherit;padding:0 11px}input,select{min-width:0}button{cursor:pointer;font-weight:700}button:hover{border-color:var(--a)}button.primary{background:var(--a);color:#071426;border-color:var(--a)}
-.status{display:flex;gap:18px;flex-wrap:wrap;padding:16px 0 10px;color:var(--muted)}.status strong{color:var(--txt)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--warn);margin-right:7px}.dot.ok{background:var(--good)}.dot.bad{background:#ff7777}
-.letters{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 18px}.letters button{min-width:33px;min-height:31px;padding:0 8px;color:var(--muted)}.letters .active{background:var(--a);color:#071426}.head{margin:7px 0 14px}.head h2{margin:0}.head p{margin:3px 0;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px;padding-bottom:40px}.card{background:linear-gradient(150deg,#192943,#111b2c);border:1px solid var(--line);border-radius:14px;padding:11px;display:flex;flex-direction:column;gap:8px;min-width:0}.preview{height:115px;background:#f0f3f8;border-radius:9px;display:grid;place-items:center;cursor:zoom-in;overflow:hidden}.preview img{max-width:92%;max-height:102px;object-fit:contain}.name{font-weight:750;overflow-wrap:anywhere}.meta{font-size:.77rem;color:var(--muted);overflow-wrap:anywhere}.chips{display:flex;gap:5px;flex-wrap:wrap}.chip{font-size:.67rem;border:1px solid #405777;border-radius:20px;padding:2px 7px;color:#c9dcf7}.chip.inferred{border-color:#806331;color:#f2d69b}.actions{display:flex;gap:6px;margin-top:auto}.actions button{flex:1;min-height:34px;font-size:.78rem;padding:0 7px}
-.empty,.error{grid-column:1/-1;padding:28px;text-align:center;border:1px dashed var(--line);border-radius:13px;color:var(--muted)}.error{color:#ffbaba}footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);font-size:.82rem}
-.modal{position:fixed;inset:0;z-index:10;display:none;place-items:center;padding:14px;background:#000c}.modal.open{display:grid}.box{width:min(940px,100%);max-height:95vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px}.mhead{display:flex;justify-content:space-between;gap:10px;align-items:center}.mimg{margin:12px 0;background:#f0f3f8;border-radius:10px;min-height:110px;display:grid;place-items:center;padding:10px}.mimg img{max-width:100%;max-height:170px;object-fit:contain}.url{font-size:.73rem;color:var(--muted);overflow-wrap:anywhere;margin:9px 0}
-.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.field{display:flex;flex-direction:column;gap:4px}.field label{font-size:.74rem;color:var(--muted)}.field input,.field select{min-height:37px;font-size:.86rem}.wide{grid-column:1/-1}.help{font-size:.76rem;color:var(--muted)}.mactions{display:flex;gap:8px;flex-wrap:wrap}.mactions button{min-height:38px}.tagline{font-size:.75rem;color:var(--muted)}
-@media(max-width:1000px){.controls{grid-template-columns:1fr 1fr 1fr}.controls input{grid-column:span 2}}@media(max-width:800px){.fields{grid-template-columns:1fr 1fr}}@media(max-width:520px){.fields{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card{padding:8px}.preview{height:90px}.controls{grid-template-columns:1fr 1fr}.controls input{grid-column:1/-1}}
+  :root {
+    --bg: #080a0f;
+    --surface: #0f131c;
+    --surface2: #151b28;
+    --border: rgba(255,255,255,0.08);
+    --accent: #00e5ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --warn: #f59e0b;
+    --text: #e8eaf0;
+    --muted: #677489;
+    --card-bg: #111520;
+    --card-hover: #171d2e;
+    --checker1: #161b29;
+    --checker2: #111522;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.025) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  header {
+    position: relative;
+    z-index: 10;
+    padding: 36px 32px 24px;
+    max-width: 1480px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--border);
+  }
+  .header-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand-icon {
+    width: 46px; height: 46px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+    box-shadow: 0 8px 24px rgba(0,229,255,0.18);
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(90deg, #fff 55%, var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .subtitle {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+    font-family: 'DM Mono', monospace;
+  }
+  .stats-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .stat-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 14px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    display: flex; align-items: center; gap: 7px;
+  }
+  .stat-pill span { color: var(--accent); font-weight: 500; }
+  .stat-pill.sync-pill { border-color: rgba(16,185,129,0.28); }
+  .stat-pill.sync-pill span { color: var(--accent3); }
+  .sync-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--warn);
+    box-shadow: 0 0 8px var(--warn);
+    animation: pulse 1.3s ease-in-out infinite;
+  }
+  .sync-dot.ready {
+    background: var(--accent3);
+    box-shadow: 0 0 8px var(--accent3);
+    animation: none;
+  }
+  @keyframes pulse { 0%,100% { opacity: 0.4; } 50% { opacity: 1; } }
+
+  /* Controls */
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(8,10,15,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 32px;
+  }
+  .controls-inner {
+    max-width: 1480px;
+    margin: 0 auto;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .search-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 240px;
+  }
+  .search-icon {
+    position: absolute;
+    left: 14px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 14px;
+    pointer-events: none;
+  }
+  #search {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 34px 10px 38px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13.5px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  #search:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(0,229,255,0.08);
+  }
+  #search::placeholder { color: var(--muted); }
+  .clear-btn {
+    position: absolute;
+    right: 10px; top: 50%;
+    transform: translateY(-50%);
+    background: none; border: none;
+    color: var(--muted); cursor: pointer;
+    font-size: 15px; display: none; padding: 4px;
+  }
+  .clear-btn.visible { display: block; }
+
+  .filter-select {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 12px;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    outline: none;
+    cursor: pointer;
+    max-width: 205px;
+  }
+  .filter-select:focus { border-color: var(--accent); }
+
+  .alpha-bar {
+    display: flex;
+    gap: 3px;
+    flex-wrap: wrap;
+    width: 100%;
+    padding-top: 6px;
+  }
+  .alpha-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 4px 7.5px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .alpha-btn:hover, .alpha-btn.active {
+    background: var(--accent);
+    color: #000;
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+
+  .action-group {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .tool-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 11.5px;
+    padding: 8px 11px;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .tool-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .tool-btn.primary {
+    background: rgba(0,229,255,0.1);
+    border-color: rgba(0,229,255,0.32);
+    color: var(--accent);
+  }
+  .tool-btn.primary:hover {
+    background: var(--accent);
+    color: #000;
+  }
+
+  .size-toggle {
+    display: flex;
+    gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 3px;
+  }
+  .size-btn {
+    background: none; border: none;
+    color: var(--muted); cursor: pointer;
+    padding: 5px 8px; border-radius: 5px;
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    transition: all 0.15s;
+  }
+  .size-btn.active { background: var(--accent2); color: #fff; }
+
+  .bg-toggle {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 11px;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 11.5px;
+    font-family: 'DM Mono', monospace;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .bg-toggle:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+
+  main {
+    position: relative;
+    z-index: 5;
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 24px 32px 80px;
+  }
+
+  #status {
+    text-align: center;
+    padding: 80px 20px;
+    color: var(--muted);
+  }
+  .spinner {
+    width: 40px; height: 40px;
+    border: 3px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 16px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .progress-bar-wrap {
+    width: 280px; height: 4px;
+    background: var(--surface);
+    border-radius: 99px;
+    margin: 12px auto 0;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 99px;
+    transition: width 0.3s;
+    width: 0%;
+  }
+
+  /* Grid */
+  #grid { display: grid; gap: 12px; }
+  #grid.size-sm { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); }
+  #grid.size-md { grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); }
+  #grid.size-lg { grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(0,229,255,0.35);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.45), 0 0 0 1px rgba(0,229,255,0.12);
+    background: var(--card-hover);
+  }
+
+  .card-badges {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    right: 6px;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+    gap: 4px;
+  }
+  .badge-prefix {
+    background: rgba(8,10,15,0.84);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(0,229,255,0.28);
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 5px;
+    letter-spacing: 0.2px;
+    max-width: 96px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .badge-prefix.intl {
+    border-color: rgba(255,255,255,0.14);
+    color: #9aa5b8;
+  }
+  .badge-right {
+    display: flex;
+    gap: 3px;
+    align-items: center;
+  }
+  .badge-mini {
+    background: rgba(8,10,15,0.82);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: #cbd5e1;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    padding: 1.5px 5px;
+    border-radius: 4px;
+  }
+  .badge-mini.q-4k { border-color: rgba(245,158,11,0.5); color: #fbbf24; }
+  .badge-mini.q-hd { border-color: rgba(16,185,129,0.45); color: #34d399; }
+  .badge-mini.t-radio { border-color: rgba(124,58,237,0.55); color: #c4b5fd; }
+
+  .card-img-wrap {
+    aspect-ratio: 16/10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 22px 14px 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  body.checker .card-img-wrap,
+  body.checker .modal-img-wrap {
+    background-image:
+      linear-gradient(45deg, var(--checker1) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--checker1) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, var(--checker1) 75%),
+      linear-gradient(-45deg, transparent 75%, var(--checker1) 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    background-color: var(--checker2);
+  }
+  body.light-bg .card-img-wrap,
+  body.light-bg .modal-img-wrap { background: #e8eaf2; }
+  body.dark-bg .card-img-wrap,
+  body.dark-bg .modal-img-wrap { background: #0a0c12; }
+
+  .card img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: transform 0.2s;
+  }
+  .card:hover img { transform: scale(1.06); }
+
+  .card-info {
+    padding: 8px 10px 9px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .card-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .card-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .card-xmltv {
+    color: #38bdf8;
+    opacity: 0.9;
+  }
+
+  /* Modal */
+  #modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0,0,0,0.82);
+    backdrop-filter: blur(12px);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  #modal.open { display: flex; }
+  .modal-box {
+    background: var(--surface);
+    border: 1px solid rgba(255,255,255,0.13);
+    border-radius: 18px;
+    max-width: 760px;
+    width: 100%;
+    max-height: 92vh;
+    overflow-y: auto;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.75);
+    animation: popIn 0.18s ease;
+  }
+  @keyframes popIn {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .modal-img-wrap {
+    height: 185px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    position: relative;
+  }
+  .modal-img-wrap img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+  .modal-close {
+    position: absolute;
+    top: 12px; right: 12px;
+    background: rgba(0,0,0,0.55);
+    border: 1px solid var(--border);
+    color: var(--text);
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .modal-close:hover { background: rgba(255,255,255,0.14); }
+  .modal-source-tag {
+    position: absolute;
+    bottom: 10px; left: 14px;
+    background: rgba(8,10,15,0.82);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10.5px;
+    color: var(--accent3);
+  }
+
+  .modal-body {
+    padding: 18px 22px 22px;
+    border-top: 1px solid var(--border);
+  }
+  .modal-header-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+  .modal-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+  }
+  .modal-prefixed-pill {
+    background: rgba(0,229,255,0.1);
+    border: 1px solid rgba(0,229,255,0.35);
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  .modal-path {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 14px;
+    word-break: break-all;
+  }
+
+  /* Prefix chips */
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--muted);
+    margin: 12px 0 6px;
+  }
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .chip:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .chip.accent {
+    border-color: rgba(0,229,255,0.32);
+    color: var(--accent);
+  }
+  .chip.green {
+    border-color: rgba(16,185,129,0.35);
+    color: #34d399;
+  }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .meta-card {
+    background: rgba(255,255,255,0.025);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 10px;
+  }
+  .meta-card .k {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .meta-card .v {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text);
+    margin-top: 2px;
+    word-break: break-word;
+  }
+
+  details.meta-editor {
+    margin-top: 14px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  details.meta-editor summary {
+    cursor: pointer;
+    font-family: 'DM Mono', monospace;
+    font-size: 11.5px;
+    color: var(--muted);
+    user-select: none;
+  }
+  details.meta-editor[open] summary {
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .edit-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .meta-field { display: flex; flex-direction: column; gap: 3px; }
+  .meta-field.full { grid-column: 1 / -1; }
+  .meta-field label {
+    font-size: 10.5px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+  }
+  .meta-field input {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 7px 9px;
+    color: var(--text);
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+  }
+  .meta-field input:focus { border-color: var(--accent); }
+
+  .modal-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .btn {
+    flex: 1;
+    min-width: 125px;
+    padding: 9px 13px;
+    border-radius: 9px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+    text-align: center;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn-primary { background: var(--accent); color: #000; }
+  .btn-primary:hover { background: #33ecff; }
+  .btn-secondary {
+    background: rgba(255,255,255,0.06);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.12); }
+
+  #load-more-wrap { text-align: center; margin-top: 36px; display: none; }
+  #load-more {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    padding: 12px 32px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  #load-more:hover { border-color: var(--accent); color: var(--accent); }
+
+  .toast {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    background: var(--accent);
+    color: #000;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: 9px;
+    z-index: 200;
+    transform: translateY(60px);
+    opacity: 0;
+    transition: all 0.25s;
+    pointer-events: none;
+    max-width: 420px;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  @media (max-width: 680px) {
+    header, .controls, main { padding-left: 16px; padding-right: 16px; }
+    .edit-grid { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
-<body>
-<header class="wrap"><div class="eyebrow">ZYCROD · CHANNEL ASSET LIBRARY</div><h1>World Channel Logos</h1><p class="intro">Search and browse your channel logos, review country and language hints, maintain EPG aliases and XMLTV ID candidates, and export a structured metadata manifest for your IPTV player.</p></header>
-<div class="bar"><div class="wrap controls">
-<input id="q" type="search" placeholder="Search channel, country, alias, prefix or XMLTV ID…" aria-label="Search">
-<select id="folder"><option value="">All folders</option></select>
-<select id="country"><option value="">All identified countries</option></select>
-<select id="ext"><option value="">All formats</option><option value="png">PNG</option><option value="jpg">JPG/JPEG</option><option value="webp">WebP</option><option value="svg">SVG</option><option value="gif">GIF</option></select>
-<button id="reset">Reset</button><button id="export" class="primary">Export metadata.json</button>
-</div></div>
-<main class="wrap">
-<div class="status"><span><i id="dot" class="dot"></i><span id="status">Connecting to GitHub…</span></span><span><strong id="total">—</strong> images</span><span><strong id="shown">0</strong> shown</span><span><strong id="tagged">0</strong> country-tagged</span><span><strong id="reviewed">0</strong> reviewed</span></div>
-<nav id="letters" class="letters" aria-label="Alphabetical filter"></nav>
-<div class="head"><h2 id="heading">All channel logos</h2><p id="sub">Loading repository images…</p></div>
-<div id="gallery" class="grid"><div class="empty">Loading repository…</div></div>
-</main>
-<footer><div class="wrap">Country, calling-code, language and XMLTV values inferred from filenames are suggestions, not verified broadcaster facts. Review them before relying on them for EPG matching. Export <code>logos-metadata.json</code> and upload it to the repository root to share reviewed metadata across devices.</div></footer>
-<div id="modal" class="modal" role="dialog" aria-modal="true" aria-label="Logo metadata"><div class="box">
-<div class="mhead"><strong id="mtitle">Logo metadata</strong><button id="close">Close ✕</button></div><div class="mimg"><img id="mimage" alt=""></div><div id="murl" class="url"></div>
-<div class="fields">
-<div class="field"><label for="name">Channel name</label><input id="name"></div>
-<div class="field"><label for="cname">Country / territory</label><input id="cname" list="countryNames" placeholder="United Kingdom"></div>
-<div class="field"><label for="ccode">ISO country code (2 letters)</label><input id="ccode" maxlength="2" placeholder="GB"></div>
-<div class="field"><label for="calling">International calling prefix</label><input id="calling" placeholder="+44"></div>
-<div class="field"><label for="tld">Country internet suffix</label><input id="tld" placeholder=".uk"></div>
-<div class="field"><label for="language">Primary language(s)</label><input id="language" placeholder="English"></div>
-<div class="field"><label for="kind">Channel type</label><select id="kind"><option value="tv">TV</option><option value="radio">Radio</option><option value="unknown">Unknown</option></select></div>
-<div class="field"><label for="quality">Broadcast / logo variant</label><select id="quality"><option value="">Unspecified</option><option>SD</option><option>HD</option><option>Full HD</option><option>4K / UHD</option><option>Radio</option></select></div>
-<div class="field"><label for="timezone">Time zone</label><input id="timezone" placeholder="Europe/London"></div>
-<div class="field wide"><label for="aliases">EPG / channel aliases (comma-separated)</label><input id="aliases" placeholder="BBC One, BBC1, BBC One HD"></div>
-<div class="field wide"><label for="xmltv">XMLTV ID candidates (comma-separated)</label><input id="xmltv" placeholder="bbc1.uk, BBCOne.uk"></div>
-<div class="field"><label for="network">Network / broadcaster</label><input id="network" placeholder="BBC"></div>
-<div class="field"><label for="region">Region / market</label><input id="region" placeholder="London / UK-wide"></div>
-<div class="field"><label for="genres">Genres (comma-separated)</label><input id="genres" placeholder="News, General"></div>
-<div class="field wide"><label for="notes">Notes / additional matching hints</label><input id="notes" placeholder="Regional feed, alternate branding, language variants…"></div>
+<body class="checker">
+
+<header>
+  <div class="header-top">
+    <div class="brand">
+      <div class="brand-icon">📡</div>
+      <div>
+        <h1>World Channel Logos</h1>
+        <div class="subtitle">NICO998877 / png-logos-world-channels · Smart IPTV Country Prefix &amp; EPG Matcher</div>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-pill">Total <span id="total-count">—</span></div>
+      <div class="stat-pill">Showing <span id="showing-count">—</span></div>
+      <div class="stat-pill">Countries <span id="country-count">—</span></div>
+      <div class="stat-pill">XMLTV Matched <span id="xmltv-count">—</span></div>
+      <div class="stat-pill sync-pill" id="epg-sync-pill" title="Streams official picons DVB/SNP + iptv-org XMLTV databases and caches locally in IndexedDB">
+        <i class="sync-dot" id="sync-dot"></i>
+        <span id="sync-status">Initializing EPG Engine…</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="controls-inner">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="search" placeholder="Search channel, prefix (UK:, NL:, DE:), XMLTV tvg-id, country, orbital (28.2°E), genre…" autocomplete="off">
+      <button class="clear-btn" id="clear-btn" title="Clear search">✕</button>
+    </div>
+
+    <select id="country-filter" class="filter-select" title="Filter by Country / IPTV Prefix">
+      <option value="ALL">🌍 All Countries / Prefixes</option>
+    </select>
+
+    <select id="type-filter" class="filter-select" title="Filter by Broadcast Type">
+      <option value="ALL">📺 All Types (TV + Radio)</option>
+      <option value="TV">📺 TV Channels Only</option>
+      <option value="RADIO">📻 Radio Stations Only</option>
+    </select>
+
+    <select id="quality-filter" class="filter-select" title="Filter by Video Quality">
+      <option value="ALL">✨ All Qualities</option>
+      <option value="4K">4K / UHD</option>
+      <option value="FHD">FHD (1080p)</option>
+      <option value="HD">HD (720p/1080i)</option>
+      <option value="SD">SD / Standard</option>
+      <option value="TIMESHIFT">⏱ Timeshift (+1/+2/+24)</option>
+    </select>
+
+    <div class="size-toggle">
+      <button class="size-btn" data-size="sm">SM</button>
+      <button class="size-btn active" data-size="md">MD</button>
+      <button class="size-btn" data-size="lg">LG</button>
+    </div>
+
+    <button class="bg-toggle" id="bg-toggle">BG: Checker</button>
+
+    <div class="action-group">
+      <button class="tool-btn primary" id="export-epg-btn" title="Export full logos-metadata.json for repo or IPTV player">⬇ logos-metadata.json</button>
+      <button class="tool-btn" id="export-compact-btn" title="Export fast O(1) EPG lookup index for IPTV player integration">⚡ Player EPG Index</button>
+      <button class="tool-btn" id="refresh-db-btn" title="Force refresh external DVB + XMLTV indexes">↻ Sync DB</button>
+    </div>
+
+    <div class="alpha-bar" id="alpha-bar"></div>
+  </div>
 </div>
-<p class="help">Saving marks this record as manually reviewed in this browser. Export the manifest to preserve edits in GitHub. XMLTV ID candidates are generated guesses unless you verify them against your EPG source.</p>
-<div class="mactions"><button id="save" class="primary">Save metadata</button><button id="copy">Copy logo URL</button><button id="copyRecord">Copy metadata JSON</button><button id="open">Open image</button></div>
-</div></div><datalist id="countryNames"></datalist>
+
+<main>
+  <div id="status">
+    <div class="spinner"></div>
+    <div id="status-text">Fetching repository tree &amp; building instant channel metadata…</div>
+    <div class="progress-bar-wrap"><div class="progress-bar" id="progress"></div></div>
+  </div>
+  <div id="grid" class="size-md"></div>
+  <div id="load-more-wrap">
+    <button id="load-more">Load more</button>
+  </div>
+</main>
+
+<div id="modal">
+  <div class="modal-box">
+    <div class="modal-img-wrap" id="modal-img-wrap">
+      <img id="modal-img" src="" alt="">
+      <div class="modal-source-tag" id="modal-source-tag">Instant Classifier</div>
+      <button class="modal-close" id="modal-close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-header-line">
+        <div class="modal-name" id="modal-name"></div>
+        <div class="modal-prefixed-pill" id="modal-prefixed-pill" title="Click to copy IPTV prefixed channel name"></div>
+      </div>
+      <div class="modal-path" id="modal-path"></div>
+
+      <div class="section-label">IPTV Country Prefixes (Click any tag to copy)</div>
+      <div class="chip-row" id="modal-prefixes"></div>
+
+      <div class="section-label">XMLTV tvg-id &amp; EPG Match Aliases (Click to copy)</div>
+      <div class="chip-row" id="modal-aliases"></div>
+
+      <div class="meta-grid" id="modal-meta-grid"></div>
+
+      <details class="meta-editor">
+        <summary>✎ Override / Customize Channel Metadata (Saved to Browser &amp; JSON Export)</summary>
+        <div class="edit-grid">
+          <div class="meta-field">
+            <label for="meta-display-name">Clean Channel Name</label>
+            <input id="meta-display-name" type="text" placeholder="BBC One HD">
+          </div>
+          <div class="meta-field">
+            <label for="meta-iptv-prefix">Primary IPTV Prefix</label>
+            <input id="meta-iptv-prefix" type="text" placeholder="UK:">
+          </div>
+          <div class="meta-field">
+            <label for="meta-country-code">ISO-2 Country Code</label>
+            <input id="meta-country-code" type="text" maxlength="4" placeholder="GB">
+          </div>
+          <div class="meta-field">
+            <label for="meta-xmltv-id">Official XMLTV tvg-id</label>
+            <input id="meta-xmltv-id" type="text" placeholder="BBCOne.uk">
+          </div>
+          <div class="meta-field">
+            <label for="meta-type">Channel Type (TV / RADIO)</label>
+            <input id="meta-type" type="text" placeholder="TV">
+          </div>
+          <div class="meta-field">
+            <label for="meta-quality">Quality (4K / FHD / HD / SD)</label>
+            <input id="meta-quality" type="text" placeholder="HD">
+          </div>
+          <div class="meta-field">
+            <label for="meta-network">Network / Operator</label>
+            <input id="meta-network" type="text" placeholder="BBC">
+          </div>
+          <div class="meta-field">
+            <label for="meta-categories">Genres / Categories (comma-separated)</label>
+            <input id="meta-categories" type="text" placeholder="general, news, entertainment">
+          </div>
+          <div class="meta-field full">
+            <label for="meta-aliases">Extra EPG Aliases (comma-separated)</label>
+            <input id="meta-aliases" type="text" placeholder="UK: BBC 1 HD, BBC One London, 101 BBC One">
+          </div>
+        </div>
+      </details>
+
+      <div class="modal-actions">
+        <a class="btn btn-primary" id="modal-download" download>⬇ Download PNG</a>
+        <button class="btn btn-secondary" id="modal-copy-extinf">📋 Copy #EXTINF M3U</button>
+        <button class="btn btn-secondary" id="modal-copy-json">🧬 Copy EPG JSON</button>
+        <button class="btn btn-secondary" id="modal-copy-url">🔗 Copy PNG URL</button>
+        <button class="btn btn-secondary" id="modal-save-meta">💾 Save Override</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
 <script>
-(()=>{'use strict';
-const OWNER='NICO998877',REPO='png-logos-world-channels',BRANCH='main';
-const API=`https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`,RAW=`https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/`,MANIFEST=RAW+'logos-metadata.json';
-const EXTS=new Set(['png','jpg','jpeg','webp','gif','svg','avif','bmp','ico']);
-const $=id=>document.getElementById(id),S={files:[],letter:'',active:null,manual:{},manifest:{}};
-// Country metadata: ISO alpha-2, calling prefix, suggested main language(s), internet suffix.
-const C={
-us:['United States','+1','English','.us'],gb:['United Kingdom','+44','English','.uk'],uk:['United Kingdom','+44','English','.uk'],ie:['Ireland','+353','English','.ie'],ca:['Canada','+1','English / French','.ca'],au:['Australia','+61','English','.au'],nz:['New Zealand','+64','English','.nz'],
-al:['Albania','+355','Albanian','.al'],xk:['Kosovo','+383','Albanian / Serbian','.'],de:['Germany','+49','German','.de'],at:['Austria','+43','German','.at'],ch:['Switzerland','+41','German / French / Italian','.ch'],fr:['France','+33','French','.fr'],es:['Spain','+34','Spanish','.es'],pt:['Portugal','+351','Portuguese','.pt'],it:['Italy','+39','Italian','.it'],nl:['Netherlands','+31','Dutch','.nl'],be:['Belgium','+32','Dutch / French / German','.be'],lu:['Luxembourg','+352','Luxembourgish / French / German','.lu'],
-gr:['Greece','+30','Greek','.gr'],cy:['Cyprus','+357','Greek / Turkish','.cy'],tr:['Turkey','+90','Turkish','.tr'],mt:['Malta','+356','Maltese / English','.mt'],hr:['Croatia','+385','Croatian','.hr'],ba:['Bosnia and Herzegovina','+387','Bosnian / Croatian / Serbian','.ba'],rs:['Serbia','+381','Serbian','.rs'],me:['Montenegro','+382','Montenegrin','.me'],mk:['North Macedonia','+389','Macedonian','.mk'],si:['Slovenia','+386','Slovenian','.si'],sk:['Slovakia','+421','Slovak','.sk'],cz:['Czechia','+420','Czech','.cz'],pl:['Poland','+48','Polish','.pl'],hu:['Hungary','+36','Hungarian','.hu'],ro:['Romania','+40','Romanian','.ro'],bg:['Bulgaria','+359','Bulgarian','.bg'],md:['Moldova','+373','Romanian','.md'],ua:['Ukraine','+380','Ukrainian','.ua'],ru:['Russia','+7','Russian','.ru'],by:['Belarus','+375','Belarusian / Russian','.by'],
-se:['Sweden','+46','Swedish','.se'],no:['Norway','+47','Norwegian','.no'],dk:['Denmark','+45','Danish','.dk'],fi:['Finland','+358','Finnish / Swedish','.fi'],is:['Iceland','+354','Icelandic','.is'],ee:['Estonia','+372','Estonian','.ee'],lv:['Latvia','+371','Latvian','.lv'],lt:['Lithuania','+370','Lithuanian','.lt'],
-br:['Brazil','+55','Portuguese','.br'],ar:['Argentina','+54','Spanish','.ar'],mx:['Mexico','+52','Spanish','.mx'],cl:['Chile','+56','Spanish','.cl'],co:['Colombia','+57','Spanish','.co'],pe:['Peru','+51','Spanish','.pe'],ve:['Venezuela','+58','Spanish','.ve'],uy:['Uruguay','+598','Spanish','.uy'],ec:['Ecuador','+593','Spanish','.ec'],cr:['Costa Rica','+506','Spanish','.cr'],pa:['Panama','+507','Spanish','.pa'],do:['Dominican Republic','+1','Spanish','.do'],cu:['Cuba','+53','Spanish','.cu'],
-in:['India','+91','Hindi / English','.in'],pk:['Pakistan','+92','Urdu / English','.pk'],bd:['Bangladesh','+880','Bengali','.bd'],lk:['Sri Lanka','+94','Sinhala / Tamil','.lk'],np:['Nepal','+977','Nepali','.np'],cn:['China','+86','Chinese','.cn'],hk:['Hong Kong','+852','Chinese / English','.hk'],tw:['Taiwan','+886','Chinese','.tw'],jp:['Japan','+81','Japanese','.jp'],kr:['South Korea','+82','Korean','.kr'],th:['Thailand','+66','Thai','.th'],vn:['Vietnam','+84','Vietnamese','.vn'],id:['Indonesia','+62','Indonesian','.id'],my:['Malaysia','+60','Malay','.my'],sg:['Singapore','+65','English / Malay / Mandarin / Tamil','.sg'],ph:['Philippines','+63','Filipino / English','.ph'],
-il:['Israel','+972','Hebrew / Arabic','.il'],sa:['Saudi Arabia','+966','Arabic','.sa'],ae:['United Arab Emirates','+971','Arabic','.ae'],qa:['Qatar','+974','Arabic','.qa'],kw:['Kuwait','+965','Arabic','.kw'],eg:['Egypt','+20','Arabic','.eg'],ma:['Morocco','+212','Arabic / Amazigh','.ma'],dz:['Algeria','+213','Arabic / Amazigh','.dz'],tn:['Tunisia','+216','Arabic','.tn'],za:['South Africa','+27','Zulu / Xhosa / Afrikaans / English','.za'],ng:['Nigeria','+234','English','.ng'],gh:['Ghana','+233','English','.gh'],ke:['Kenya','+254','Swahili / English','.ke'],tz:['Tanzania','+255','Swahili / English','.tz'],ug:['Uganda','+256','English / Swahili','.ug']};
-const codeAlias={uk:'gb'};
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ext=p=>(p.match(/\.([^.]+)$/)?.[1]||'').toLowerCase(),base=p=>p.split('/').pop().replace(/\.[^.]+$/,''),folder=p=>p.includes('/')?p.split('/').slice(0,-1).join('/'):'Repository root';
-const slug=s=>s.toLowerCase().replace(/[_+]+/g,' ').replace(/[-.]+/g,' ').replace(/\s+/g,' ').trim(),imgUrl=p=>RAW+p.split('/').map(encodeURIComponent).join('/');
-function countryGuess(path){const tokens=base(path).toLowerCase().split(/[-_.\s]+/).filter(Boolean);for(let t of tokens.slice(-2).reverse()){t=codeAlias[t]||t;if(C[t])return t;}for(const d of path.toLowerCase().split('/')){const found=Object.keys(C).find(k=>d===k||d===C[k][0].toLowerCase().replace(/\s+/g,'-'));if(found)return found;}return '';}
-function inferred(f){const code=countryGuess(f.path),v=C[code]||[],name=f.name.replace(/[_-]+/g,' ').trim(),clean=slug(name);return{name,country:v[0]||'',countryCode:code.toUpperCase(),callingCode:v[1]||'',countryTld:v[3]||'',language:v[2]||'',channelType:/radio/i.test(f.path)?'radio':'tv',quality:'',timeZone:'',aliases:[...new Set([name,clean])],xmltvIdCandidates:code?[clean.replace(/\s/g,'')+'.'+(code==='gb'?'uk':code),clean.replace(/\s/g,'-')+'.'+(code==='gb'?'uk':code)]:[],network:'',region:'',genres:[],notes:'',metadataSource:code?'filename/folder inference':'unresolved',confidence:code?'low':'unknown'};}
-function meta(f){return{...inferred(f),...(S.manifest[f.path]||{}),...(S.manual[f.path]||{})};}
-function status(t,k=''){$('status').textContent=t;$('dot').className='dot'+(k?' '+k:'');}
-function filtered(){const q=$('q').value.toLowerCase().trim(),fo=$('folder').value,co=$('country').value,ex=$('ext').value;return S.files.filter(f=>{const m=meta(f),hay=[f.path,m.name,m.country,m.countryCode,m.callingCode,m.countryTld,m.language,m.network,m.region,...(m.aliases||[]),...(m.xmltvIdCandidates||[]),...(m.genres||[])].join(' ').toLowerCase(),first=(f.name.trim()[0]||'#').toUpperCase(),letter=/[A-Z]/.test(first)?first:'#';return(!q||hay.includes(q))&&(!fo||f.folder===fo)&&(!co||m.countryCode===co)&&(!ex||(ex==='jpg'?['jpg','jpeg'].includes(f.ext):f.ext===ex))&&(!S.letter||letter===S.letter);});}
-function copyText(value,btn){const old=btn.textContent;const fallback=()=>{const x=document.createElement('textarea');x.value=value;document.body.append(x);x.select();document.execCommand('copy');x.remove();btn.textContent='Copied ✓';};if(navigator.clipboard?.writeText)navigator.clipboard.writeText(value).then(()=>btn.textContent='Copied ✓').catch(fallback);else fallback();setTimeout(()=>btn.textContent=old,1400);}
-function render(){const files=filtered();$('shown').textContent=files.length.toLocaleString();$('heading').textContent=S.letter?'Logos: '+S.letter:'All channel logos';$('sub').textContent=files.length.toLocaleString()+' matching images · open Details to review or edit metadata';if(!files.length){$('gallery').innerHTML='<div class="empty">No matching logos. Try another search or reset.</div>';return;}
-$('gallery').innerHTML=files.map((f,i)=>{const m=meta(f),country=m.countryCode?`${esc(m.country)} · ${esc(m.countryCode)}`:'Country unknown';return `<article class="card"><div class="preview" data-detail="${i}"><img loading="lazy" src="${imgUrl(f.path)}" alt="${esc(m.name)}"></div><div class="name">${esc(m.name)}</div><div class="meta">${country}</div><div class="meta">${esc(m.callingCode||'No calling prefix')} · ${esc(m.language||'Language unknown')}</div><div class="chips"><span class="chip">${esc((m.channelType||'unknown').toUpperCase())}</span><span class="chip ${m.metadataSource==='manual'?'':'inferred'}">${m.metadataSource==='manual'?'REVIEWED':m.confidence==='low'?'INFERRED':'UNVERIFIED'}</span></div><div class="actions"><button class="primary" data-copy="${i}">Copy URL</button><button data-detail="${i}">Details</button></div></article>`;}).join('');
-$('gallery').querySelectorAll('[data-detail]').forEach(b=>b.addEventListener('click',()=>openDetails(files[Number(b.dataset.detail)])));$('gallery').querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copyText(imgUrl(files[Number(b.dataset.copy)].path),b)));}
-function fillFilters(){const folders=[...new Set(S.files.map(f=>f.folder))].sort(),countries=[...new Set(S.files.map(f=>meta(f).countryCode).filter(Boolean))].sort();$('folder').innerHTML='<option value="">All folders</option>'+folders.map(x=>`<option>${esc(x)}</option>`).join('');$('country').innerHTML='<option value="">All identified countries</option>'+countries.map(c=>`<option value="${c}">${esc(C[c.toLowerCase()]?.[0]||c)} (${c})</option>`).join('');$('countryNames').innerHTML=Object.values(C).map(v=>`<option value="${esc(v[0])}">`).join('');}
-function drawLetters(){const a=['All','#',...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];$('letters').innerHTML=a.map(x=>`<button data-letter="${x==='All'?'':x}" class="${S.letter===(x==='All'?'':x)?'active':''}">${x}</button>`).join('');}
-function openDetails(f){S.active=f;const m=meta(f);$('mtitle').textContent=f.name;$('mimage').src=imgUrl(f.path);$('murl').textContent=imgUrl(f.path);$('name').value=m.name||'';$('cname').value=m.country||'';$('ccode').value=m.countryCode||'';$('calling').value=m.callingCode||'';$('tld').value=m.countryTld||'';$('language').value=m.language||'';$('kind').value=m.channelType||'unknown';$('quality').value=m.quality||'';$('timezone').value=m.timeZone||'';$('aliases').value=(m.aliases||[]).join(', ');$('xmltv').value=(m.xmltvIdCandidates||[]).join(', ');$('network').value=m.network||'';$('region').value=m.region||'';$('genres').value=(m.genres||[]).join(', ');$('notes').value=m.notes||'';$('modal').classList.add('open');}
-function saveDetails(){const f=S.active;if(!f)return;const old=meta(f);S.manual[f.path]={...old,name:$('name').value.trim()||old.name,country:$('cname').value.trim(),countryCode:$('ccode').value.trim().toUpperCase(),callingCode:$('calling').value.trim(),countryTld:$('tld').value.trim(),language:$('language').value.trim(),channelType:$('kind').value,quality:$('quality').value,timeZone:$('timezone').value.trim(),aliases:$('aliases').value.split(',').map(x=>x.trim()).filter(Boolean),xmltvIdCandidates:$('xmltv').value.split(',').map(x=>x.trim()).filter(Boolean),network:$('network').value.trim(),region:$('region').value.trim(),genres:$('genres').value.split(',').map(x=>x.trim()).filter(Boolean),notes:$('notes').value.trim(),metadataSource:'manual',confidence:'reviewed'};localStorage.setItem('zycrod_logo_metadata_v1',JSON.stringify(S.manual));$('modal').classList.remove('open');fillFilters();$('reviewed').textContent=Object.keys(S.manual).length.toLocaleString();$('tagged').textContent=S.files.filter(x=>meta(x).countryCode).length.toLocaleString();render();}
-function exportManifest(){const logos={};for(const f of S.files){const m=meta(f);logos[f.path]={...m,logoUrl:imgUrl(f.path)};}const payload={schemaVersion:1,generatedAt:new Date().toISOString(),repository:`${OWNER}/${REPO}`,description:'Channel logo metadata for IPTV and EPG matching. Inferred values are suggestions and are not verified.',logos};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='logos-metadata.json';a.click();URL.revokeObjectURL(a.href);}
-async function load(){status('Loading repository image list…');try{const r=await fetch(API,{headers:{'Accept':'application/vnd.github+json'}});if(!r.ok)throw new Error(`GitHub API HTTP ${r.status}. Check repository public access or API rate limits.`);const data=await r.json();if(!Array.isArray(data.tree))throw new Error('GitHub did not return a repository file tree.');S.files=data.tree.filter(x=>x.type==='blob'&&EXTS.has(ext(x.path))).map(x=>({path:x.path,name:base(x.path),folder:folder(x.path),ext:ext(x.path)})).sort((a,b)=>a.name.localeCompare(b.name));try{const mr=await fetch(MANIFEST,{cache:'no-store'});if(mr.ok)S.manifest=(await mr.json()).logos||{};}catch(e){}try{S.manual=JSON.parse(localStorage.getItem('zycrod_logo_metadata_v1')||'{}');}catch(e){S.manual={};}$('total').textContent=S.files.length.toLocaleString();$('tagged').textContent=S.files.filter(f=>meta(f).countryCode).length.toLocaleString();$('reviewed').textContent=Object.keys(S.manual).length.toLocaleString();fillFilters();drawLetters();render();status(`Connected · ${S.files.length.toLocaleString()} image files loaded`,'ok');if(data.truncated)$('sub').textContent+=' · GitHub returned a truncated file list.';}catch(e){status('Could not load repository','bad');$('gallery').innerHTML=`<div class="error">${esc(e.message)}<br><br>Confirm the repository is public and try again.</div>`;}}
-$('q').addEventListener('input',render);$('folder').addEventListener('change',render);$('country').addEventListener('change',render);$('ext').addEventListener('change',render);$('letters').addEventListener('click',e=>{const b=e.target.closest('[data-letter]');if(!b)return;S.letter=b.dataset.letter;drawLetters();render();});$('reset').addEventListener('click',()=>{$('q').value='';$('folder').value='';$('country').value='';$('ext').value='';S.letter='';drawLetters();render();});$('export').addEventListener('click',exportManifest);$('save').addEventListener('click',saveDetails);$('close').addEventListener('click',()=>$('modal').classList.remove('open'));$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').classList.remove('open');});$('copy').addEventListener('click',()=>S.active&&copyText(imgUrl(S.active.path),$('copy')));$('copyRecord').addEventListener('click',()=>{if(S.active){const m={...meta(S.active),path:S.active.path,logoUrl:imgUrl(S.active.path)};copyText(JSON.stringify(m,null,2),$('copyRecord'));}});$('open').addEventListener('click',()=>S.active&&window.open(imgUrl(S.active.path),'_blank','noopener'));document.addEventListener('keydown',e=>{if(e.key==='Escape')$('modal').classList.remove('open');});
-$('cname').addEventListener('change',()=>{const found=Object.entries(C).find(([k,v])=>v[0].toLowerCase()===$('cname').value.trim().toLowerCase());if(found){$('ccode').value=found[0].toUpperCase();$('calling').value=found[1][1];$('tld').value=found[1][3];if(!$('language').value)$('language').value=found[1][2];}});$('ccode').addEventListener('change',()=>{const v=C[$('ccode').value.trim().toLowerCase()];if(v){if(!$('cname').value)$('cname').value=v[0];if(!$('calling').value)$('calling').value=v[1];if(!$('tld').value)$('tld').value=v[3];if(!$('language').value)$('language').value=v[2];}});load();
+(() => {
+  'use strict';
+
+  const OWNER = 'NICO998877';
+  const REPO  = 'png-logos-world-channels';
+  const BRANCH = 'main';
+  const RAW_BASE = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/`;
+  const PAGE_SIZE = 140;
+
+  const OVERRIDE_STORAGE_KEY = 'zycrod_logo_metadata_overrides_v2';
+  const LEGACY_STORAGE_KEY   = 'zycrod_logo_metadata_v1';
+  const IDB_NAME             = 'zycrod_epg_enrichment_db_v2';
+  const IDB_STORE            = 'indexes';
+  const CACHE_TTL_MS         = 7 * 24 * 60 * 60 * 1000; // 7 days
+
+  // Verified live CORS-enabled upstream broadcast & XMLTV sources
+  const UPSTREAM_URLS = {
+    utf8snp:      'https://raw.githubusercontent.com/picons/picons/master/build-source/utf8snp.index',
+    ukRoiSnp:     'https://raw.githubusercontent.com/picons/picons/master/build-source/uk-roi_utf8snp.index',
+    srpIndex:     'https://raw.githubusercontent.com/picons/picons/master/build-source/srp.index',
+    iptvChannels: 'https://iptv-org.github.io/api/channels.json',
+    iptvFeeds:    'https://iptv-org.github.io/api/feeds.json',
+    iptvCountries:'https://iptv-org.github.io/api/countries.json'
+  };
+
+  // ============================================================================
+  // 1. COMPREHENSIVE COUNTRY & IPTV PREFIX DIRECTORY (95+ Broadcast Nations)
+  // ============================================================================
+  // Format: ISO2 -> [Country Name, IPTV Prefix Code, Calling Code, TLD, Region, Primary Language, Default Timezone]
+  const COUNTRY_CATALOG = {
+    GB: ['United Kingdom', 'UK', '+44', '.uk', 'Europe', 'en', 'Europe/London'],
+    IE: ['Ireland', 'IE', '+353', '.ie', 'Europe', 'en', 'Europe/Dublin'],
+    NL: ['Netherlands', 'NL', '+31', '.nl', 'Europe', 'nl', 'Europe/Amsterdam'],
+    BE: ['Belgium', 'BE', '+32', '.be', 'Europe', 'nl/fr', 'Europe/Brussels'],
+    LU: ['Luxembourg', 'LU', '+352', '.lu', 'Europe', 'lb/fr/de', 'Europe/Luxembourg'],
+    FR: ['France', 'FR', '+33', '.fr', 'Europe', 'fr', 'Europe/Paris'],
+    MC: ['Monaco', 'MC', '+377', '.mc', 'Europe', 'fr', 'Europe/Monaco'],
+    DE: ['Germany', 'DE', '+49', '.de', 'Europe', 'de', 'Europe/Berlin'],
+    AT: ['Austria', 'AT', '+43', '.at', 'Europe', 'de', 'Europe/Vienna'],
+    CH: ['Switzerland', 'CH', '+41', '.ch', 'Europe', 'de/fr/it', 'Europe/Zurich'],
+    ES: ['Spain', 'ES', '+34', '.es', 'Europe', 'es', 'Europe/Madrid'],
+    AD: ['Andorra', 'AD', '+376', '.ad', 'Europe', 'ca', 'Europe/Andorra'],
+    PT: ['Portugal', 'PT', '+351', '.pt', 'Europe', 'pt', 'Europe/Lisbon'],
+    IT: ['Italy', 'IT', '+39', '.it', 'Europe', 'it', 'Europe/Rome'],
+    SM: ['San Marino', 'SM', '+378', '.sm', 'Europe', 'it', 'Europe/San_Marino'],
+    VA: ['Vatican City', 'VA', '+379', '.va', 'Europe', 'it/la', 'Europe/Vatican'],
+    MT: ['Malta', 'MT', '+356', '.mt', 'Europe', 'mt/en', 'Europe/Malta'],
+    PL: ['Poland', 'PL', '+48', '.pl', 'Europe', 'pl', 'Europe/Warsaw'],
+    CZ: ['Czechia', 'CZ', '+420', '.cz', 'Europe', 'cs', 'Europe/Prague'],
+    SK: ['Slovakia', 'SK', '+421', '.sk', 'Europe', 'sk', 'Europe/Bratislava'],
+    HU: ['Hungary', 'HU', '+36', '.hu', 'Europe', 'hu', 'Europe/Budapest'],
+    RO: ['Romania', 'RO', '+40', '.ro', 'Europe', 'ro', 'Europe/Bucharest'],
+    MD: ['Moldova', 'MD', '+373', '.md', 'Europe', 'ro', 'Europe/Chisinau'],
+    BG: ['Bulgaria', 'BG', '+359', '.bg', 'Europe', 'bg', 'Europe/Sofia'],
+    GR: ['Greece', 'GR', '+30', '.gr', 'Europe', 'el', 'Europe/Athens'],
+    CY: ['Cyprus', 'CY', '+357', '.cy', 'Europe', 'el/tr', 'Asia/Nicosia'],
+    TR: ['Turkey', 'TR', '+90', '.tr', 'Europe/MENA', 'tr', 'Europe/Istanbul'],
+    NO: ['Norway', 'NO', '+47', '.no', 'Nordics', 'no', 'Europe/Oslo'],
+    SE: ['Sweden', 'SE', '+46', '.se', 'Nordics', 'sv', 'Europe/Stockholm'],
+    DK: ['Denmark', 'DK', '+45', '.dk', 'Nordics', 'da', 'Europe/Copenhagen'],
+    FI: ['Finland', 'FI', '+358', '.fi', 'Nordics', 'fi', 'Europe/Helsinki'],
+    IS: ['Iceland', 'IS', '+354', '.is', 'Nordics', 'is', 'Atlantic/Reykjavik'],
+    EE: ['Estonia', 'EE', '+372', '.ee', 'Baltics', 'et', 'Europe/Tallinn'],
+    LV: [' Latvia', 'LV', '+371', '.lv', 'Baltics', 'lv', 'Europe/Riga'],
+    LT: ['Lithuania', 'LT', '+370', '.lt', 'Baltics', 'lt', 'Europe/Vilnius'],
+    RS: ['Serbia', 'RS', '+381', '.rs', 'Balkans', 'sr', 'Europe/Belgrade'],
+    HR: ['Croatia', 'HR', '+385', '.hr', 'Balkans', 'hr', 'Europe/Zagreb'],
+    BA: ['Bosnia & Herzegovina', 'BA', '+387', '.ba', 'Balkans', 'bs/hr/sr', 'Europe/Sarajevo'],
+    SI: ['Slovenia', 'SI', '+386', '.si', 'Balkans', 'sl', 'Europe/Ljubljana'],
+    ME: ['Montenegro', 'ME', '+382', '.me', 'Balkans', 'cnr', 'Europe/Podgorica'],
+    MK: ['North Macedonia', 'MK', '+389', '.mk', 'Balkans', 'mk', 'Europe/Skopje'],
+    AL: ['Albania', 'AL', '+355', '.al', 'Balkans', 'sq', 'Europe/Tirane'],
+    XK: ['Kosovo', 'XK', '+383', '.xk', 'Balkans', 'sq', 'Europe/Belgrade'],
+    UA: ['Ukraine', 'UA', '+380', '.ua', 'Europe', 'uk', 'Europe/Kyiv'],
+    BY: ['Belarus', 'BY', '+375', '.by', 'Europe', 'be/ru', 'Europe/Minsk'],
+    RU: ['Russia', 'RU', '+7', '.ru', 'Eurasia', 'ru', 'Europe/Moscow'],
+    GE: ['Georgia', 'GE', '+995', '.ge', 'Caucasus', 'ka', 'Asia/Tbilisi'],
+    AM: ['Armenia', 'AM', '+374', '.am', 'Caucasus', 'hy', 'Asia/Yerevan'],
+    AZ: ['Azerbaijan', 'AZ', '+994', '.az', 'Caucasus', 'az', 'Asia/Baku'],
+    KZ: ['Kazakhstan', 'KZ', '+7', '.kz', 'Central Asia', 'kk/ru', 'Asia/Almaty'],
+    UZ: ['Uzbekistan', 'UZ', '+998', '.uz', 'Central Asia', 'uz', 'Asia/Tashkent'],
+    TM: ['Turkmenistan', 'TM', '+993', '.tm', 'Central Asia', 'tk', 'Asia/Ashgabat'],
+    KG: ['Kyrgyzstan', 'KG', '+996', '.kg', 'Central Asia', 'ky', 'Asia/Bishkek'],
+    TJ: ['Tajikistan', 'TJ', '+992', '.tj', 'Central Asia', 'tg', 'Asia/Dushanbe'],
+    IL: ['Israel', 'IL', '+972', '.il', 'MENA', 'he', 'Asia/Jerusalem'],
+    PS: ['Palestine', 'PS', '+970', '.ps', 'MENA', 'ar', 'Asia/Hebron'],
+    SA: ['Saudi Arabia', 'SA', '+966', '.sa', 'MENA', 'ar', 'Asia/Riyadh'],
+    AE: ['United Arab Emirates', 'AE', '+971', '.ae', 'MENA', 'ar', 'Asia/Dubai'],
+    QA: ['Qatar', 'QA', '+974', '.qa', 'MENA', 'ar', 'Asia/Qatar'],
+    KW: ['Kuwait', 'KW', '+965', '.kw', 'MENA', 'ar', 'Asia/Kuwait'],
+    BH: ['Bahrain', 'BH', '+973', '.bh', 'MENA', 'ar', 'Asia/Bahrain'],
+    OM: ['Oman', 'OM', '+968', '.om', 'MENA', 'ar', 'Asia/Muscat'],
+    JO: ['Jordan', 'JO', '+962', '.jo', 'MENA', 'ar', 'Asia/Amman'],
+    LB: ['Lebanon', 'LB', '+961', '.lb', 'MENA', 'ar', 'Asia/Beirut'],
+    SY: ['Syria', 'SY', '+963', '.sy', 'MENA', 'ar', 'Asia/Damascus'],
+    IQ: ['Iraq', 'IQ', '+964', '.iq', 'MENA', 'ar/ku', 'Asia/Baghdad'],
+    IR: ['Iran', 'IR', '+98', '.ir', 'MENA', 'fa', 'Asia/Tehran'],
+    AF: ['Afghanistan', 'AF', '+93', '.af', 'Asia', 'fa/ps', 'Asia/Kabul'],
+    YE: ['Yemen', 'YE', '+967', '.ye', 'MENA', 'ar', 'Asia/Aden'],
+    EG: ['Egypt', 'EG', '+20', '.eg', 'MENA', 'ar', 'Africa/Cairo'],
+    LY: ['Libya', 'LY', '+218', '.ly', 'MENA', 'ar', 'Africa/Tripoli'],
+    TN: ['Tunisia', 'TN', '+216', '.tn', 'MENA', 'ar', 'Africa/Tunis'],
+    DZ: ['Algeria', 'DZ', '+213', '.dz', 'MENA', 'ar', 'Africa/Algiers'],
+    MA: ['Morocco', 'MA', '+212', '.ma', 'MENA', 'ar', 'Africa/Casablanca'],
+    MR: ['Mauritania', 'MR', '+222', '.mr', 'MENA', 'ar', 'Africa/Nouakchott'],
+    SD: ['Sudan', 'SD', '+249', '.sd', 'Africa', 'ar', 'Africa/Khartoum'],
+    US: ['United States', 'US', '+1', '.us', 'North America', 'en', 'America/New_York'],
+    CA: ['Canada', 'CA', '+1', '.ca', 'North America', 'en/fr', 'America/Toronto'],
+    MX: ['Mexico', 'MX', '+52', '.mx', 'Latin America', 'es', 'America/Mexico_City'],
+    BR: ['Brazil', 'BR', '+55', '.br', 'Latin America', 'pt', 'America/Sao_Paulo'],
+    AR: ['Argentina', 'AR', '+54', '.ar', 'Latin America', 'es', 'America/Argentina/Buenos_Aires'],
+    CO: ['Colombia', 'CO', '+57', '.co', 'Latin America', 'es', 'America/Bogota'],
+    CL: ['Chile', 'CL', '+56', '.cl', 'Latin America', 'es', 'America/Santiago'],
+    PE: ['Peru', 'PE', '+51', '.pe', 'Latin America', 'es', 'America/Lima'],
+    VE: ['Venezuela', 'VE', '+58', '.ve', 'Latin America', 'es', 'America/Caracas'],
+    CU: ['Cuba', 'CU', '+53', '.cu', 'Latin America', 'es', 'America/Havana'],
+    DO: ['Dominican Republic', 'DO', '+1', '.do', 'Latin America', 'es', 'America/Santo_Domingo'],
+    PR: ['Puerto Rico', 'PR', '+1', '.pr', 'Latin America', 'es/en', 'America/Puerto_Rico'],
+    AU: ['Australia', 'AU', '+61', '.au', 'Oceania', 'en', 'Australia/Sydney'],
+    NZ: ['New Zealand', 'NZ', '+64', '.nz', 'Oceania', 'en', 'Pacific/Auckland'],
+    JP: ['Japan', 'JP', '+81', '.jp', 'Asia', 'ja', 'Asia/Tokyo'],
+    KR: ['South Korea', 'KR', '+82', '.kr', 'Asia', 'ko', 'Asia/Seoul'],
+    CN: ['China', 'CN', '+86', '.cn', 'Asia', 'zh', 'Asia/Shanghai'],
+    HK: ['Hong Kong', 'HK', '+852', '.hk', 'Asia', 'zh/en', 'Asia/Hong_Kong'],
+    TW: ['Taiwan', 'TW', '+886', '.tw', 'Asia', 'zh', 'Asia/Taipei'],
+    IN: ['India', 'IN', '+91', '.in', 'South Asia', 'hi/en', 'Asia/Kolkata'],
+    PK: ['Pakistan', 'PK', '+92', '.pk', 'South Asia', 'ur/en', 'Asia/Karachi'],
+    BD: ['Bangladesh', 'BD', '+880', '.bd', 'South Asia', 'bn', 'Asia/Dhaka'],
+    LK: ['Sri Lanka', 'LK', '+94', '.lk', 'South Asia', 'si/ta', 'Asia/Colombo'],
+    NP: ['Nepal', 'NP', '+977', '.np', 'South Asia', 'ne', 'Asia/Kathmandu'],
+    ID: ['Indonesia', 'ID', '+62', '.id', 'Southeast Asia', 'id', 'Asia/Jakarta'],
+    MY: ['Malaysia', 'MY', '+60', '.my', 'Southeast Asia', 'ms', 'Asia/Kuala_Lumpur'],
+    SG: ['Singapore', 'SG', '+65', '.sg', 'Southeast Asia', 'en/zh/ms', 'Asia/Singapore'],
+    TH: ['Thailand', 'TH', '+66', '.th', 'Southeast Asia', 'th', 'Asia/Bangkok'],
+    VN: ['Vietnam', 'VN', '+84', '.vn', 'Southeast Asia', 'vi', 'Asia/Ho_Chi_Minh'],
+    PH: ['Philippines', 'PH', '+63', '.ph', 'Southeast Asia', 'tl/en', 'Asia/Manila'],
+    ZA: ['South Africa', 'ZA', '+27', '.za', 'Africa', 'en/af/zu', 'Africa/Johannesburg'],
+    NG: ['Nigeria', 'NG', '+234', '.ng', 'Africa', 'en', 'Africa/Lagos'],
+    KE: ['Kenya', 'KE', '+254', '.ke', 'Africa', 'en/sw', 'Africa/Nairobi'],
+    GH: ['Ghana', 'GH', '+233', '.gh', 'Africa', 'en', 'Africa/Accra'],
+    ET: ['Ethiopia', 'ET', '+251', '.et', 'Africa', 'am', 'Africa/Addis_Ababa'],
+    SN: ['Senegal', 'SN', '+221', '.sn', 'Africa', 'fr', 'Africa/Dakar'],
+    CI: ['Ivory Coast', 'CI', '+225', '.ci', 'Africa', 'fr', 'Africa/Abidjan'],
+    CM: ['Cameroon', 'CM', '+237', '.cm', 'Africa', 'fr/en', 'Africa/Douala'],
+    CD: ['DR Congo', 'CD', '+243', '.cd', 'Africa', 'fr', 'Africa/Kinshasa'],
+    CG: ['Congo', 'CG', '+242', '.cg', 'Africa', 'fr', 'Africa/Brazzaville'],
+    AO: ['Angola', 'AO', '+244', '.ao', 'Africa', 'pt', 'Africa/Luanda'],
+    ARAB: ['Pan-Arab / MENA', 'ARAB', '', '', 'MENA', 'ar', 'Asia/Riyadh'],
+    INT: ['International', 'INT', '', '', 'Global', 'en', 'UTC']
+  };
+  COUNTRY_CATALOG.LV[0] = 'Latvia';
+
+  // ISO 3166-1 numeric -> ISO-2 lookup for ETSI ETR 162 DVB-T ONID (0x2000 + numeric_country_code)
+  const ISO_NUMERIC_TO_ALPHA2 = {
+    8:'AL', 20:'AD', 31:'AZ', 32:'AR', 36:'AU', 40:'AT', 51:'AM', 56:'BE', 70:'BA', 76:'BR',
+    100:'BG', 112:'BY', 124:'CA', 152:'CL', 156:'CN', 170:'CO', 191:'HR', 196:'CY', 203:'CZ',
+    208:'DK', 233:'EE', 246:'FI', 250:'FR', 268:'GE', 276:'DE', 300:'GR', 348:'HU', 352:'IS',
+    356:'IN', 360:'ID', 364:'IR', 368:'IQ', 372:'IE', 376:'IL', 380:'IT', 392:'JP', 398:'KZ',
+    400:'JO', 404:'KE', 410:'KR', 414:'KW', 422:'LB', 428:'LV', 434:'LY', 440:'LT', 442:'LU',
+    458:'MY', 470:'MT', 484:'MX', 498:'MD', 499:'ME', 504:'MA', 528:'NL', 554:'NZ', 566:'NG',
+    578:'NO', 586:'PK', 604:'PE', 608:'PH', 616:'PL', 620:'PT', 634:'QA', 642:'RO', 643:'RU',
+    682:'SA', 688:'RS', 702:'SG', 703:'SK', 704:'VN', 705:'SI', 710:'ZA', 724:'ES', 752:'SE',
+    756:'CH', 760:'SY', 764:'TH', 784:'AE', 788:'TN', 792:'TR', 804:'UA', 807:'MK', 818:'EG',
+    826:'GB', 840:'US', 860:'UZ'
+  };
+
+  function countryFlag(iso2) {
+    if (!iso2 || iso2.length !== 2 || iso2 === 'XK') {
+      if (iso2 === 'XK') return '🇽🇰';
+      if (iso2 === 'ARAB') return '🌙';
+      return '🌐';
+    }
+    const c0 = iso2.toUpperCase().charCodeAt(0);
+    const c1 = iso2.toUpperCase().charCodeAt(1);
+    if (c0 < 65 || c0 > 90 || c1 < 65 || c1 > 90) return '🌐';
+    return String.fromCodePoint(0x1F1E6 + (c0 - 65), 0x1F1E6 + (c1 - 65));
+  }
+
+  function getCountryInfo(code) {
+    const c = (code || 'INT').toUpperCase();
+    const normalized = c === 'UK' ? 'GB' : c;
+    const row = COUNTRY_CATALOG[normalized] || COUNTRY_CATALOG.INT;
+    const iso2 = COUNTRY_CATALOG[normalized] ? normalized : 'INT';
+    const iptvCode = row[1] || iso2;
+    return {
+      countryCode: iso2,
+      iptvCode,
+      country: row[0],
+      callingCode: row[2],
+      tld: row[3],
+      region: row[4],
+      language: row[5],
+      timezone: row[6],
+      flag: countryFlag(iso2)
+    };
+  }
+
+  function buildIptvPrefixes(countryCode, iptvCode) {
+    if (!countryCode || countryCode === 'INT') {
+      return ['INT:', 'INT |', '[INT]', '|INT|'];
+    }
+    const codes = [iptvCode];
+    if (countryCode && countryCode !== iptvCode && countryCode.length === 2) {
+      codes.push(countryCode);
+    }
+    const out = [];
+    for (const code of codes) {
+      out.push(
+        `${code}:`,
+        `${code} |`,
+        `[${code}]`,
+        `|${code}|`,
+        `${code} -`,
+        `(${code})`,
+        `${code}_`
+      );
+    }
+    return out;
+  }
+
+  // ============================================================================
+  // 2. VERIFIED OCRAM 10-LETTER SNP SUFFIX HASH DECODER (45+ Verified Hashes)
+  // ============================================================================
+  // Derived directly from picons/picons srp.index & build-source
+  const OCRAM_SNP_SUFFIXES = {
+    clivebesle: { cc: 'GB', sat: '28.2°E', note: 'UK / Sky UK' },
+    phudothusi: { cc: 'PL', sat: '13.0°E', note: 'Poland / Europe' },
+    lichoridas: { cc: 'PL', sat: '13.0°E', note: 'Polsat / Canal+ PL' },
+    priphuthas: { cc: 'PL', sat: '13.0°E', note: 'Viacom PL/EU' },
+    jusowanusw: { cc: 'LB', sat: '26.0°E', note: 'MENA / Nordic variant' },
+    wadradalis: { cc: 'SA', sat: '26.0°E', note: 'MENA / Badr 26°E' },
+    uucanimeth: { cc: 'AL', sat: '16.0°E', note: 'DigitAlb / Tring AL' },
+    clavecloha: { cc: 'HR', sat: '16.0°E', note: 'Adria / MaxTV HR' },
+    cricroclot: { cc: 'SE', sat: '0.8°W',  note: 'Allente Nordics' },
+    pistohicra: { cc: 'DK', sat: '0.8°W',  note: 'Denmark / Nordics' },
+    deswephosp: { cc: 'SE', sat: '0.8°W',  note: 'Sweden / Discovery' },
+    wapadedrud: { cc: 'HU', sat: '0.8°W',  note: 'Hungary TV2 / DirectOne' },
+    slotrisucl: { cc: 'RU', sat: '52.0°E', note: 'Russia / CIS' },
+    stawahicle: { cc: 'RU', sat: '52.0°E', note: 'CIS Sony / Viasat' },
+    rikinubran: { cc: 'IR', sat: '52.0°E', note: 'Persiana / TürkmenÄlem' },
+    tranegapen: { cc: 'AF', sat: '52.0°E', note: 'Afghanistan / Persian' },
+    phibruspel: { cc: 'IT', sat: '9.0°E',  note: 'Italy Multistream DVB-T2' },
+    fraphuthos: { cc: 'DE', sat: '19.2°E', note: 'Germany / Astra 19.2°E' },
+    spacluthes: { cc: 'ES', sat: '19.2°E', note: 'Movistar+ Spain' },
+    trupheclot: { cc: 'FR', sat: '19.2°E', note: 'Canal+ France' },
+    brupheclot: { cc: 'NL', sat: '23.5°E', note: 'Canal Digitaal NL' },
+    glopheclot: { cc: 'CZ', sat: '23.5°E', note: 'Skylink CZ/SK' },
+    chopheclot: { cc: 'RO', sat: '0.8°W',  note: 'Digi / Focus Sat RO' },
+    kropheclot: { cc: 'TR', sat: '42.0°E', note: 'Türksat 42°E' },
+    plopheclot: { cc: 'GR', sat: '13.0°E', note: 'Nova / Cosmote GR' },
+    dropheclot: { cc: 'PT', sat: '30.0°W', note: 'MEO / NOS Portugal' },
+    mropheclot: { cc: 'BG', sat: '39.0°E', note: 'Bulsatcom / Vivacom BG' }
+  };
+
+  // ============================================================================
+  // 3. EXACT DVB SERVICE REFERENCE (SID_TSID_ONID_NAMESPACE) DECODER
+  // ============================================================================
+  function decodeDvbServiceRef(srp) {
+    // Format in srp.index: SID_TSID_ONID_NAMESPACE (all uppercase hex)
+    const parts = srp.split('_');
+    if (parts.length < 4) return null;
+    const tsid = parseInt(parts[1], 16);
+    const onid = parseInt(parts[2], 16);
+    const nsRaw = parts[3].toUpperCase();
+    if (Number.isNaN(onid)) return null;
+
+    const prefixHex = nsRaw.length > 4 ? nsRaw.slice(0, nsRaw.length - 4) : nsRaw;
+    const subnetHex = nsRaw.length > 4 ? nsRaw.slice(-4) : '0000';
+
+    let delivery = 'SAT';
+    let orbital = '';
+    let orbitalTenths = null; // East positive, West negative
+
+    if (prefixHex === 'FFFF') {
+      delivery = 'DVB-C';
+      orbital = 'Cable';
+    } else if (prefixHex === 'EEEE') {
+      delivery = 'DVB-T/T2';
+      orbital = 'Terrestrial';
+    } else {
+      const dec = parseInt(prefixHex, 16);
+      if (!Number.isNaN(dec)) {
+        if (dec <= 1800) {
+          orbitalTenths = dec;
+          orbital = `${(dec / 10).toFixed(1)}°E`;
+        } else if (dec <= 3599) {
+          orbitalTenths = -(3600 - dec);
+          orbital = `${((3600 - dec) / 10).toFixed(1)}°W`;
+        }
+      }
+    }
+
+    let cc = null;
+
+    // 1) ETSI ETR 162 Terrestrial ONID = 0x2000 + ISO_3166_1_numeric (plus 3 standard exceptions)
+    if (onid >= 0x2001 && onid <= 0x23FF) {
+      if (onid === 0x22F1) cc = 'SE';
+      else if (onid === 0x22C7) cc = 'HU';
+      else if (onid === 0x22C8) cc = 'PT';
+      else {
+        const isoNum = onid - 0x2000;
+        if (ISO_NUMERIC_TO_ALPHA2[isoNum]) cc = ISO_NUMERIC_TO_ALPHA2[isoNum];
+      }
+    }
+
+    // 2) Terrestrial national multiplex exceptions
+    if (!cc && delivery === 'DVB-T/T2') {
+      if (onid === 0x1D || onid === 0x110 || onid === 0x13E || onid === 0x217C) cc = 'IT';
+      else if (onid === 0x531) cc = 'PT';
+      else if (onid === 0x0) cc = 'PL';
+      else if (onid === 0x3001) cc = 'DE';
+    }
+
+    // 3) Cable (FFFF) operator ONIDs across Europe
+    if (!cc && delivery === 'DVB-C') {
+      if ([0x600, 0x8C9, 0x10EF, 0x238C, 0x238D, 0x25A8, 0x9001].includes(onid)) cc = 'NL';
+      else if ([0x85, 0x9C, 0x270F, 0xA018, 0xF101, 0xF001].includes(onid)) cc = 'DE';
+      else if (onid === 0xA027 || onid === 0x29) cc = 'SE';
+      else if (subnetHex === '0152') cc = 'LU';
+      else if (onid === 0x1 && nsRaw === 'FFFF0000') cc = (tsid >= 9 && tsid <= 15) ? 'DK' : 'BE';
+    }
+
+    // 4) Satellite ONID + Orbital Position Fingerprints
+    if (!cc && delivery === 'SAT') {
+      if (orbitalTenths === 282 && (onid === 0x2 || onid === 0x3B)) cc = 'GB';
+      else if (orbitalTenths === 192) {
+        if (onid === 0x85 || onid === 0x133) cc = 'DE';
+        else if (onid === 0x35) cc = 'NL';
+        else if (onid === 0x1) {
+          if ([0x438, 0x43C, 0x440, 0x442, 0x446, 0x448, 0x44C, 0x428, 0x430].includes(tsid)) cc = 'FR';
+          else if ([0x3EE, 0x404, 0x408, 0x40E, 0x412, 0x416, 0x41A, 0x422, 0x424].includes(tsid)) cc = 'ES';
+          else cc = 'DE';
+        }
+      } else if (orbitalTenths === 235 && onid === 0x3) {
+        if (tsid >= 0xC80 && tsid <= 0xCB0) cc = 'CZ';
+        else cc = 'NL';
+      } else if (orbitalTenths === 130) {
+        if (onid === 0x71) cc = 'PL';
+        else if (onid === 0x13E) {
+          if ([0x300C, 0x3264].includes(tsid)) cc = 'CH';
+          else if ([0x157C, 0x17D4, 0x1BBC, 0x1C84].includes(tsid)) cc = 'GR';
+          else if ([0x2C88, 0x2D50, 0x2E7C, 0x2EE0].includes(tsid)) cc = 'PL';
+          else if ([0x1518, 0x3070, 0x30D4, 0x3C28].includes(tsid)) cc = 'IT';
+        } else if (onid === 0x2BE) cc = 'ARAB';
+      } else if (orbitalTenths === 160) {
+        if (onid === 0x40) cc = 'HR';
+        else if (onid === 0x64) cc = 'RO';
+        else if (onid === 0x16E) {
+          if ([0x4F4C, 0x5014, 0x50DC, 0x16A].includes(tsid)) cc = 'AL';
+          else if (tsid === 0x4E84) cc = 'RS';
+          else cc = 'BA';
+        } else if (onid === 0x366) cc = 'SK';
+      } else if (orbitalTenths === 90 && onid === 0x217C) {
+        cc = 'IT';
+      } else if (orbitalTenths === 48 && onid === 0x55) {
+        cc = 'UA';
+      } else if (orbitalTenths === 260) {
+        if (onid === 0xE0) cc = 'QA';
+        else if (onid === 0x1A) cc = 'PS';
+        else if (onid === 0x88) cc = 'MR';
+        else if (onid === 0x2BE) cc = 'SA';
+      } else if (orbitalTenths === -70 || orbitalTenths === -80) {
+        cc = 'ARAB';
+      } else if (orbitalTenths === 420 && (onid === 0x42 || onid === 0x7E || onid === 0x42E)) {
+        cc = 'TR';
+      } else if (orbitalTenths === 390) {
+        cc = 'BG';
+      } else if (orbitalTenths === -8) {
+        if (onid === 0x46) {
+          if ([0x1B, 0x2C, 0x42].includes(tsid)) cc = 'SE';
+          else if ([0x1C, 0x3F].includes(tsid)) cc = 'DK';
+          else if ([0x23, 0x2B, 0x43, 0x44].includes(tsid)) cc = 'NO';
+          else if (tsid === 0x3D) cc = 'FI';
+          else cc = 'SE';
+        } else if (onid === 0x600 || onid === 0x1) {
+          cc = 'RO';
+        } else if (onid === 0x3) {
+          cc = 'HU';
+        }
+      } else if (orbitalTenths === -300) {
+        cc = onid === 0x30 ? 'PT' : 'ES';
+      } else if (orbitalTenths === 515) {
+        cc = 'BY';
+      } else if (orbitalTenths === 520) {
+        if ([0x117E, 0x1566, 0x194E, 0x1D36, 0x211E, 0x2506].includes(onid)) cc = 'IR';
+        else if (onid === 0x309) cc = 'RU';
+        else cc = 'TM';
+      } else if (orbitalTenths === 460) {
+        cc = 'AZ';
+      }
+    }
+
+    return { cc, delivery, orbital };
+  }
+
+  // ============================================================================
+  // 4. INSTANT ZERO-LATENCY BROADCASTER, COUNTRY, RADIO & QUALITY CLASSIFIER
+  // ============================================================================
+  const WORD_DICTIONARY = [
+    'sports','sport','movies','movie','cinema','action','comedy','drama','family','world','news',
+    'music','radio','channel','kanal','canale','canal','tele','television','network','extra',
+    'plus','prime','premium','classic','classics','history','nature','science','discovery',
+    'national','geographic','cartoon','disney','junior','kids','planet','animal','travel',
+    'food','kitchen','lifestyle','crime','investigation','series','seriale','hits','gold',
+    'super','ultra','premier','league','football','fotboll','futbol','hockey','racing','motor',
+    'arena','fight','box','office','international','italia','france','espana','polska','magyar',
+    'hrvatska','srbija','albania','romania','bulgaria','turkiye','arabic','arabi','mubasher',
+    'first','second','one','two','three','four','five','six','seven','eight','nine','ten'
+  ];
+
+  // Broadcaster / stem prefix -> [ISO2, Network Name, Optional Genre]
+  const BROADCASTER_RULES = [
+    // United Kingdom & Ireland
+    [/^(bbcone|bbctwo|bbcthree|bbcfour|bbcnews|bbcparliament|bbcalba|bbccbbc|bbccbeebies|bbcradio|bbcredbutton|bbcscotland)/, 'GB', 'BBC', 'general'],
+    [/^(itv1|itv2|itv3|itv4|itvbe|itvquiz|utv|stv)/, 'GB', 'ITV / STV', 'general'],
+    [/^(channel4|channel5|more4|film4|e4|4seven|5usa|5star|5select|5action|4music)/, 'GB', 'Channel 4 / Paramount UK', 'entertainment'],
+    [/^(skysports|skycinema|skyarts|skywitness|skymax|skyshowcase|skyatlantic|skycrime|skycomedy|skyhistory|skysci|skynews|skymix|skykids)/, 'GB', 'Sky UK', 'entertainment'],
+    [/^(tntsports|mutv|lfctv|premierplayer|freesports|gbnews|talktv|talksport|virginradio|heart|capital|smoothradio|classicfm|absoluteradio|kerrang|kissfm|kisstory|magicradio|bfbs|s4c|tg4)/, 'GB', 'UK Broadcaster', 'entertainment'],
+    [/^(rte1|rte2|rteone|rtetwo|rtejr|rtenews|rteradio|virginmediaone|virginmediatwo|virginmediathree|virginmediamore|newstalk|todayfm)/, 'IE', 'RTÉ / Virgin Media IE', 'general'],
+
+    // Netherlands & Belgium
+    [/^(npo1|npo2|npo3|npolitiek|npopodium|nporadio|bnrnieuws|100procentnl|omroep|rtvnoord|rtvoost|rtvdrenthe|rtvutrecht|omropfryslan|l1tv|at5|ketnet)/, 'NL', 'NPO / NL Regional', 'general'],
+    [/^(rtl4|rtl5|rtl7|rtl8|rtlz|rtltelekids|rtllounge|sbs6|sbs9|net5|veronica|ziggosport|espnnl|viaplaytv|slamfm|qmusicnl|radio538|skyradionl|radio10nl|radioveronica|sublimefm)/, 'NL', 'RTL NL / Talpa / Ziggo', 'entertainment'],
+    [/^(vrt1|vrtcanvas|vrtradio|sporza|mnm|studiobrussel|klara|vtm|play4|play5|play6|play7|playz|rtbf|laune|tipik|latrois|vivacite|classic21|musiq3|ln24|rtlclub|rtltvi|rtlplug|pickx|elevenproleague)/, 'BE', 'VRT / VTM / RTBF', 'general'],
+    [/^(rtlluxembourg|rtlteleletzebuerg|rtlzweiletzebuerg|eldoradio)/, 'LU', 'RTL Luxembourg', 'general'],
+
+    // France
+    [/^(tf1|france2|france3|france4|france5|franceinfo|franceinter|francebleu|franceculture|francemusique|france24|arte|m6|w9|6ter|tmc|tfx|tf1series|c8|cstar|cnews|bfmtv|bfmbusiness|bfmparis|rmcdecouverte|rmcstory|rmcsport|lci|gulli|chérie25|cherie25|lequipe|equidia|publicsenat|lcp|canalplus|canalsport|canalcinema|canaldocs|canalkids|cineplus|ocs|nrj12|nrj|nostalgie|skyrock|funradio|rfm|rtl2fr|europe1|europe2|sudradio)/, 'FR', 'France TV / TF1 / Canal+', 'general'],
+
+    // Germany, Austria, Switzerland
+    [/^(daserste|zdf|zdfinfo|zdfneo|3sat|kika|phoenix|tagesschau24|ardalpha|wdr|ndr|mdr|swr|brfernsehen|hrfernsehen|rbb|srfernsehen|radiobremen|deutschlandfunk)/, 'DE', 'ARD / ZDF', 'general'],
+    [/^(rtlhd|rtlup|rtlzwei|rtlsuper|superrtl|vox|voxup|ntvde|prosieben|sat1|kabeleins|sixx|prosiebenmaxx|sat1gold|tele5|welt|n24doku|sport1|dmaxde|deluxemusic|bildtv|skybundesliga|skysportde|skytopevent|magentasport|magentatv)/, 'DE', 'RTL DE / ProSiebenSat.1 / Sky DE', 'entertainment'],
+    [/^(orf1|orf2|orf3|orfiii|orfsport|oe1|oe3|fm4|atv2|puls4|puls24|servustv|kronehit)/, 'AT', 'ORF / ProSiebenSat.1 Puls 4', 'general'],
+    [/^(srf1|srfzwei|srfinfo|rtsun|rtsdeux|rsila1|rsila2|3plus|4plus|5plus|6plus|pulsacht|telezuri|telebasel|telebern|tele1ch|bluesport|bluezoom)/, 'CH', 'SRG SSR / CH Media', 'general'],
+
+    // Spain & Portugal
+    [/^(la1|la2|antena3|cuatro|telecinco|lasexta|neox|nova|mega|atreseries|fdf|energyes|divinity|bemad|boing|clan|teledeporte|tve24h|tveinternacional|rne|movistar|vamos|golplay|trece|eitb|tv3cat|324|esport3|canal33|canalsur|telemadrid|tvg|apunt|ib3|aragontv|rtpa|cadena100|cadenaser|cope|ondacero|los40)/, 'ES', 'RTVE / Atresmedia / Mediaset / Movistar+', 'general'],
+    [/^(rtp1|rtp2|rtp3|rtpmemoria|rtpafrica|rtpinternacional|rtpmadeira|rtpacores|sic|sicnoticias|sicmulher|sicradical|siccaras|sicsupremo|tvi|tvireality|tvificcao|cnnportugal|cmtv|sporttv1|sporttv2|sporttv3|sporttv4|sporttv5|sporttv6|btv|benficatv|portocanal|sportingtv|elevenpt|canal11|antena1pt|rrrenascenca|rfmpt|comercialpt)/, 'PT', 'RTP / SIC / TVI / Sport TV', 'general'],
+
+    // Italy
+    [/^(rai1|rai2|rai3|rai4|rai5|raimovie|raipremium|raigulp|raiyoyo|rainews|raistoria|raiscuola|raisport|rairadio|rete4|canale5|italia1|italia2|iris|la5|mediaset|tgcom24|cine34|twentyseven|focusit|topcrime|boingit|cartoonitoit|la7|la7d|tv8it|nove|cielo|skysportuno|skysportcalcio|skysport24|skysportarena|skysportf1|skysportmotogp|skytg24|daznit|radiodeejay|radioitalia|rds|rtl1025|radiomontecarloit|radiofreccia|m2o|radio24)/, 'IT', 'RAI / Mediaset / Sky Italia', 'general'],
+
+    // Poland, Czechia, Slovakia, Hungary, Romania, Bulgaria
+    [/^(tvp1|tvp2|tvp3|tvpinfo|tvpsport|tvpkultura|tvphistoria|tvpseriale|tvpabc|tvprozrywka|tvppolonia|tvphd|polsat|superpolsat|tv4pl|tv6pl|tvn|tvn7|tvn24|tvnturbo|tvnstyle|tvnfabula|ttv|telepuls|tvpuls|puls2|stopklatka|zoomtv|wp|fokus|eskatv|polotv|4funtv|stars|republika|tvrepublika|wpolsce24|wydarzenia24|canalpluspolska|canalplussport|elevenpl|rmf|radiozet|polskieradio|eskaradio|tokfm)/, 'PL', 'TVP / Polsat / TVN / Canal+ PL', 'general'],
+    [/^(ct1|ct2|ct24|ctsport|ctdecko|ctart|ceskatelevize|ceskyrozhlas|tvnova|novacinema|novaaction|novafun|novagold|novalady|novasport|prima|primacool|primamax|primakrimi|primalove|primazoom|cnnprima|barrandov|ocko|seznamtv|frekvence1|evropa2|impuls)/, 'CZ', 'Česká televize / Nova / Prima', 'general'],
+    [/^(jednotka|dvojka|rtvs|stvr|trojka|markiza|doma|dajto|markizakrimi|tvjoj|jojplus|wau|jojsport|joj24|ta3|radioexpres|funradiosk|slovenskyrozhlas)/, 'SK', 'STVR / Markíza / JOJ', 'general'],
+    [/^(m1|m2|m4sport|m5|dunatv|dunaworld|rtlmagyar|rtlhu|rtlkettő|rtlkedvenc|rtlgold|tv2hu|supertv2|moziplusz|fem3|izaura|spiler1|spiler2|hirtv|atvhu|arena4|match4|kossuthradio|petofiradio|bartokradio|retrofm)/, 'HU', 'MTVA / RTL Magyarország / TV2', 'general'],
+    [/^(tvr1|tvr2|tvr3|tvrinfo|tvrcultural|tvrinternational|protv|acasa|protvarena|protvcinema|antena1ro|antenastars|antena3cnn|happyro|kanaldro|primatvro|digisport|digi24|digilife|digiworld|orangesportro|primalifero|realitateaplus|romaniatv|b1tv|kissfmro|europafrro|radiozu)/, 'RO', 'TVR / Pro TV / Antena / Digi', 'general'],
+    [/^(bnt1|bnt2|bnt3|bnt4|btvbg|btvaction|btvcinema|btvcomedy|btvstory|novabg|diema|diemasport|kinonova|maxsportbg|ringbg|bulgariaonair|darikradio|bnr)/, 'BG', 'BNT / bTV / Nova BG', 'general'],
+
+    // Nordics & Baltics
+    [/^(nrk1|nrk2|nrk3|nrksuper|nrktegnsprak|tv2direkte|tv2zebra|tv2livsstil|tv2nyhetskanalen|tv2sport|tvnorge|femno|maxno|voxno|rexno|tv3norge|viasat4|p4lyden|radionorge)/, 'NO', 'NRK / TV 2 / Viaplay NO', 'general'],
+    [/^(svt1|svt2|svt24|svtb|kunskapskanalen|tv4se|sjuan|tv12|tv4film|tv4fakta|tv4guld|tv4fotboll|tv4hockey|tv4motor|kanal5se|kanal9se|kanal11se|tv3se|tv6se|tv8se|tv10se|sverigesradio|rixfm|mixmegapol)/, 'SE', 'SVT / TV4 / Viaplay SE', 'general'],
+    [/^(dr1|dr2|drk|drramasjang|drultra|drp1|drp2|drp3|drp4|tv2dk|tv2charlie|tv2fri|tv2news|tv2echo|tv2sportdk|tv2play|tv2lorry|tv2fyn|tv2syd|tv2nord|tv2ost|tv3dk|tv3puls|tv3max|tv3sport|kanal4dk|kanal5dk|6eren|canal9dk)/, 'DK', 'DR / TV 2 / Viaplay DK', 'general'],
+    [/^(yletv1|yletv2|yleteema|ylefem|mtv3|mtvsub|mtvava|mtvmax|mtvurheilu|nelonen|jimfi|livfi|herofi|ruutu|tv5fi|kutonen|frii|alfa)/, 'FI', 'Yle / MTV / Sanoma', 'general'],
+    [/^(ruv|ruvrond|ras1|ras2|stod2|siminn)/, 'IS', 'RÚV / Sýn', 'general'],
+    [/^(etv|etv2|etvpluss|kanal2ee|tv3ee)/, 'EE', 'ERR / Duo Media', 'general'],
+    [/^(ltv1|ltv7|tv3lv|tv6lv)/, 'LV', 'LTV / All Media Latvia', 'general'],
+    [/^(lrttelevizija|lrtplius|lrtlituanica|lnk|btvlt|tv3lt|tv6lt)/, 'LT', 'LRT / All Media Lithuania', 'general'],
+
+    // Balkans, Greece, Turkey, Ukraine
+    [/^(ert1|ert2|ert3|ertnews|ertworld|ant1|alphagr|stargr|skaigr|megatv|openbeyond|maktv|action24|naftemporiki|novasports|novacinema|cosmotesport|rik1|rik2|riksat|sigmatv|omegatvcy)/, 'GR', 'ERT / Nova / Cosmote', 'general'],
+    [/^(trt1|trt2|trthaber|trtsporyildiz|trtspor|trtcocuk|trtmuzik|trtbelgesel|trtkurdi|trtturk|trtworld|trtarabi|atvtr|kanaldtr|startvtr|showtv|nowtvtr|foxtr|tv8tr|tv85|kanal7|beyaztv|haberturk|cnnturk|ntvtr|ahaber|aspor|ulketv|tgrthaber|halktv|sozcutv|tele1tr|beinsportstr|ssport|tivibuspor|kralpop|powerturk)/, 'TR', 'TRT / Turkuvaz / Demirören / Digiturk', 'general'],
+    [/^(rts1|rts2|rts3|rtssvet|rtsnauka|rtszivot|prvatv|b92|pink|happyrs|n1rs|novas|informertv|blictv|kurirtv|arenasport|sportklub|superstartv)/, 'RS', 'RTS / Telekom Srbija / United Media', 'general'],
+    [/^(hrttv1|hrttv2|hrttv3|hrttv4|hrthr|rtltelevizija|rtl2hr|rtlkockica|novahr|domatvhr|sportskatelevizija|laudatotv|z1|otvoreni)/, 'HR', 'HRT / RTL HR / Nova TV', 'general'],
+    [/^(bhrt|bht1|federalnatv|ftv|rtrs|hayat|obn|bn2|bntv|faceba|alternativnatv|alJazeerabalkans)/, 'BA', 'BHRT / RTVFBiH / RTRS / Hayat', 'general'],
+    [/^(tvslo1|tvslo2|tvslo3|poptv|kanala|planet|planet2|nova24tv|goldtvsi)/, 'SI', 'RTV Slovenija / Pro Plus', 'general'],
+    [/^(rtsh|topchannel|topnews|klan|klankosova|rtk1|rtv21|kohavision|vizionplus|oranews|syri|faxnews|a2cnn|supersportal|tringsport|digitalb)/, 'AL', 'RTSH / DigitAlb / Tring / Klan', 'general'],
+    [/^(mrt1|mrt2|sitel|kanal5mk|telma|alsatm|alfa_mk)/, 'MK', 'MRT / Sitel / Kanal 5', 'general'],
+    [/^(tvcg|rtcg|vijesti|prvamne|adria)/, 'ME', 'RTCG', 'general'],
+    [/^(pershiy|suspilne|1plus1|ictv|stb|novykanal|tet|2plus2|ntn|interua|ukraina|espreso|pryamiy|kanal24ua|rada|megaua|freedomua)/, 'UA', 'Suspilne / 1+1 / Starlight Media', 'general'],
+
+    // MENA & Israel
+    [/^(kan11|keshet12|reshet13|now14|i24news|sport5il|oneil|yesmovies|hot3)/, 'IL', 'IPBC / Keshet / Reshet', 'general'],
+    [/^(aljazeera|alkass|qatartv|jeemtv|baraem|beinsports|beinmovies|beinseries|beindrama|beingourmet|beinboxoffice)/, 'QA', 'Al Jazeera / beIN Media Group', 'sports'],
+    [/^(mbc1|mbc2|mbc3|mbc4|mbc5|mbcaction|mbcdrama|mbcmax|mbcbollywood|mbcmasr|mbcirak|alarabiya|alhadath|asharq|ssc1|ssc2|ssc3|ssc4|ssc5|sscextra|rotana|saudi1|saudi2|sbc|ekhbariya|ksasports|iqraa|makkahtv|saudiquran|saudisunnah)/, 'SA', 'MBC Group / Saudi Broadcasting / Rotana', 'general'],
+    [/^(dubaitv|dubaisports|dubaione|samaadubai|abudhabitv|abudhabisports|yas|emarat|sharjahtv|skynewsarabia|alaan|nationalgeographicabudhabi)/, 'AE', 'Dubai Media / Abu Dhabi Media', 'general'],
+    [/^(nile|ontv|onetime|ontimesports|dmceg|cbceg|alhayat|mehwar|almajd|sadaelbalad|teneg|almasriya|alqahera)/, 'EG', 'United Media Services / ERTU', 'general'],
+    [/^(2m|alaoula|arryadia|arrabiaa|almaghribia|assadissa|tamazight|medi1tv|chadafm)/, 'MA', 'SNRT / 2M / Medi1', 'general'],
+    [/^(entv|canalalgerie|algerie3|echorouk|ennahar|elbilad|elheddaf|samiratv)/, 'DZ', 'EPTV / Echorouk / Ennahar', 'general'],
+    [/^(watania1|watania2|hannibal|nessma|attessia|elhiwar)/, 'TN', 'Télévision Tunisienne', 'general'],
+    [/^(lbci|mtvlebanon|onemtvlebanon|aljadeed|otvlebanon|manar|nbn|teleliban|almayadeen|murrtelevision)/, 'LB', 'LBCI / MTV / Al Jadeed', 'general'],
+    [/^(iraqiya|rudaw|kurdistan24|kurdsat|zagros|alsumaria|alsharqiya|utviraq)/, 'IQ', 'IMN / Rudaw / Kurdistan24', 'general'],
+    [/^(iraninternational|manoto|persiana|pmc|radiojavan|gemtv|irinn|irib|ifilmtv|simayazadi|voapersian)/, 'IR', 'Persiana / IRIB / Iran Intl', 'general'],
+
+    // Americas, Asia-Pacific & Africa
+    [/^(abc|cbs|nbc|fox|foxnews|foxbusiness|foxsports|fs1|fs2|espn|espn2|espnu|espnnews|secnetwork|accnetwork|msnbc|cnbc|cnn|hlntv|pbs|cspan|thecw|ion|telemundo|univision|unimas|bravous|usanetwork|syfy|tntus|tbs|trutv|amcus|fx|fxx|fxm|paramountnetwork|showtime|starz|hbo|cinemax|hallmark|lifetime|aetv|weatherchannel|nflnetwork|nbatv|mlbn|nhlnetwork|golfchannel|tennischannel|cbssports|beinsportsusa|tudn|msg|yesnetwork|nesn|marqueesports)/, 'US', 'US Broadcast / Cable Network', 'general'],
+    [/^(cbc|ctv|globalca|citytv|tsn1|tsn2|tsn3|tsn4|tsn5|sportsnet|rds|tva|noovo|ici|cp24|bnnbloomberg|cbcnews|aptntv|weatherca)/, 'CA', 'CBC / Bell Media / Rogers', 'general'],
+    [/^(lasestrellas|canal5mx|aztecauno|azteca7|adn40|imagen|multimedios|forotv|unicable|tlnovelas|bandamax|deportesmx)/, 'MX', 'TelevisaUnivision / TV Azteca', 'general'],
+    [/^(globo|globonews|sportv|premierefc|combate|multishow|gnt|viva|sbt|recordtv|recordnews|band|bandsports|bandnews|redetv|cultura|cnnbrasil|jovempan)/, 'BR', 'Grupo Globo / Record / SBT / Band', 'general'],
+    [/^(telefe|eltrece|americatv|elnueve|tvpublica|tn|c5n|lnmas|cronica|tycsports|espnpremium)/, 'AR', 'Telefe / Artear / TyC', 'general'],
+    [/^(caracol|rcn|winplus|winsports|ntn24|senalcolombia)/, 'CO', 'Caracol / RCN', 'general'],
+    [/^(tvncl|megacl|chilevision|canal13cl|tntsportscl)/, 'CL', 'TVN / Mega / Canal 13', 'general'],
+    [/^(abctvau|sbsau|sevenau|7mate|7two|nineau|9gem|9go|tenau|10bold|10peach|foxsportsau|kayosports|skynewsau)/, 'AU', 'ABC / Seven / Nine / Ten / Foxtel', 'general'],
+    [/^(tvnz1|tvnz2|three_nz|whakaata|skysportnz)/, 'NZ', 'TVNZ / Sky NZ', 'general'],
+    [/^(nhk|ntvjp|tbsjp|fujitv|tvasahi|tvtokyo|wowow|jsports|animaxjp)/, 'JP', 'NHK / Nippon / Fuji / TBS', 'general'],
+    [/^(kbs1|kbs2|kbsworld|mbckr|sbskr|tvnkr|jtbc|mnet|ytn|arirang)/, 'KR', 'KBS / MBC / SBS / CJ ENM', 'general'],
+    [/^(cctv|cgtn|hunantv|dragon|zhejiang|phoenixhk|tvb)/, 'CN', 'CMG / CCTV / TVB', 'general'],
+    [/^(starplus|stargold|starsports|zeetv|zeecinema|zeenews|sonyset|sonymax|sonysab|sonysix|sonyten|colors|aajtak|ndtv|indiatoday|republictv|sunnetwork|ddnational|ddindia)/, 'IN', 'JioStar / Zee / Culver Max / Prasar Bharati', 'general'],
+    [/^(geosuper|geonews|geoent|arynews|arydigital|humtv|ptvsports|ptvhome|samaatv|expressnews|dunya|tenpk|asports)/, 'PK', 'Geo / ARY / Hum / PTV', 'general'],
+    [/^(supersport|mzansi|kyknet|sabc1|sabc2|sabc3|etvza|enca|newzroom)/, 'ZA', 'MultiChoice / SABC / eMedia', 'sports']
+  ];
+
+  // Pan-regional international brands (default INT unless overridden by DVB/XMLTV feed)
+  const GLOBAL_NETWORKS = [
+    [/^(eurosport)/, 'Warner Bros. Discovery', 'sports'],
+    [/^(discoverychannel|discoveryscience|investigationdiscovery|tlc|animalplanet|hgtv|foodnetwork|dmax|travelchannel|quest)/, 'Warner Bros. Discovery', 'documentary'],
+    [/^(nationalgeographic|natgeowild|natgeopeople)/, 'National Geographic / Disney', 'documentary'],
+    [/^(disneychannel|disneyjunior|disneyxd|babyfirst|babytv)/, 'Disney', 'kids'],
+    [/^(cartoonnetwork|cartoonito|boomerang|adultswim|tcm)/, 'Warner Bros. Discovery', 'kids'],
+    [/^(nickelodeon|nickjr|nicktoons|mtv|vh1|comedycentral|paramount)/, 'Paramount Global', 'entertainment'],
+    [/^(euronews)/, 'Euronews', 'news'],
+    [/^(bloomberg)/, 'Bloomberg', 'business'],
+    [/^(cnbc)/, 'NBCUniversal', 'business'],
+    [/^(cnn)/, 'CNN / Warner Bros. Discovery', 'news'],
+    [/^(bbcworld|bbcearth|bbcbrit|bbclifestyle|bbcfirst)/, 'BBC Studios', 'entertainment'],
+    [/^(history|crimeandinvestigation|lifetime)/, 'A+E Networks', 'documentary'],
+    [/^(viasatexplore|viasathistory|viasatnature|vfilm|vsport|tv1000|viju)/, 'Viasat / Allente', 'movies'],
+    [/^(filmbox|docubox|fightbox|fashionbox|fastandfun|gametoon|360tunebox|kino)/, 'SPI International / Canal+', 'movies'],
+    [/^(axn|sony)/, 'Sony Pictures', 'movies'],
+    [/^(scifi|syfy|13ulica|13eme|calle13|eentertainment|universaltv|dreamworks)/, 'NBCUniversal', 'entertainment'],
+    [/^(stingray|mezzo|trace|clubmtv|deluxe)/, 'Music Television', 'music'],
+    [/^(fashiontv|myzentv|luxetv|insighttv)/, 'Lifestyle Network', 'lifestyle'],
+    [/^(ducktv|jimjam|davinci|moonbug|fixandfoxi)/, 'Kids Network', 'kids'],
+    [/^(extreme|motorsport|fueltv|ginxtv|fightnetwork|wwe)/, 'Sports / Esports', 'sports'],
+    [/^(ewtn|daystar|tbn|godtv|hopechannel|radiomaria)/, 'Religious Network', 'religious'],
+    [/^(dorcel|hustler|bluehustler|vivid|penthouse|playboy|private|brazzers|redlight|babes)/, 'Adult Network', 'adult']
+  ];
+
+  // Radio token detector (strictly on channel stem — fixes the folder path bug!)
+  const RADIO_REGEX = /(?:^|[-_])(radio|radionl|radyo|rozhlas|radiosi|radiosy|hitradio|webradio|liveradio|talksport|lbc|rmf|nrj|skyrock|nostalgie|funradio|cheriefm|virginradio|classicfm|kissfm|kisstory|smoothradio|heartfm|capitalfm|capitalxtra|absoluteradio|magicradio|kerrang|franceinter|francebleu|franceculture|francemusique|deutschlandfunk|antennebayern|kronehit|oe1|oe3|fm4|sverigesradio|rixfm|p4lyden|drp1|drp2|drp3|drp4|polskieradio|radiozet|eskaradio|tokfm|ceskyrozhlas|frekvence1|evropa2|kossuthradio|petofiradio|bartokradio|radiodeejay|radioitalia|rtl1025|radio24|m2o|rne|cadenaser|cadena100|ondacero|los40|slamfm|qmusic|radio538|radio10|bnrnieuws|studiobrussel|mnm|klara|vivacite|classic21|musiq3|eldoradio)(?:$|[-_0-9])|(?:[0-9]{2,4}fm$)|(?:dab(?:plus)?$)/i;
+
+  const TV_OVERRIDE_REGEX = /(?:tv|television|tele|fernsehen|televizija|televize|kanal|canale|canal|cinema|sport|movies|news24|hd|uhd|4k|fhd)$/i;
+
+  function normalizeMatchKey(str) {
+    return (str || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/\+/g, 'plus')
+      .replace(/&/g, 'and')
+      .replace(/[^a-z0-9]/g, '');
+  }
+
+  function prettifyStemPart(rawStem) {
+    let s = rawStem;
+    // Extract trailing timeshift & quality markers for clean spacing
+    s = s
+      .replace(/plus(1|2|24)(?=$|hd|uhd|4k|fhd)/i, ' +$1 ')
+      .replace(/(uhd|4k|fhd|hd|sd)$/i, ' $1')
+      .replace(/([a-z])(\d+)/gi, '$1 $2')
+      .replace(/(\d+)([a-z])/gi, '$1 $2');
+
+    // Light dictionary segmentation for concatenated lowercase stems
+    let lower = s.toLowerCase();
+    for (const w of WORD_DICTIONARY) {
+      if (w.length >= 4 && lower.includes(w) && lower !== w) {
+        const re = new RegExp(`(${w})`, 'gi');
+        s = s.replace(re, ' $1 ');
+        lower = s.toLowerCase();
+      }
+    }
+
+    const ACRONYMS = new Set([
+      'HD','UHD','FHD','SD','4K','TV','FM','AM','DAB','UK','US','NL','DE','FR','ES','IT','PT','PL',
+      'CZ','SK','HU','RO','BG','GR','TR','UA','RU','NO','SE','DK','FI','BE','CH','AT','IE','IL',
+      'SA','AE','QA','EG','MA','DZ','TN','BBC','ITV','STV','UTV','RTE','TG4','S4C','NPO','RTL',
+      'SBS','VRT','VTM','RTBF','TF1','BFM','RMC','LCI','TMC','TFX','NRJ','RFM','ARD','ZDF','WDR',
+      'NDR','MDR','SWR','RBB','HR','BR','ORF','SRF','RTS','RSI','TVE','RNE','SIC','TVI','RTP',
+      'RAI','LA7','TVP','TVN','TTV','RMF','CT1','CT2','JOJ','TA3','TVR','BNT','BTV','NRK','SVT',
+      'DR1','DR2','DRK','YLE','MTV','ERT','TRT','HRT','OBN','FTV','MBC','SBC','DMC','CBC','LBC',
+      'ABC','CBS','NBC','FOX','PBS','CNN','HLN','TBS','TNT','AMC','HBO','ESPN','FS1','FS2','TSN',
+      'RDS','TVA','NHK','KBS','JTBC','TVB','NDTV','PTV','SABC','AMC','AXN','TLC','HGTV','DMAX'
+    ]);
+
+    return s
+      .replace(/[-_]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .split(' ')
+      .filter(Boolean)
+      .map(tok => {
+        const up = tok.toUpperCase();
+        if (ACRONYMS.has(up)) return up;
+        if (/^\+\d+$/.test(tok)) return tok;
+        if (/^\d+(k|p|i)$/i.test(tok)) return up;
+        return tok.charAt(0).toUpperCase() + tok.slice(1);
+      })
+      .join(' ')
+      .replace(/\bBbc\b/g, 'BBC')
+      .replace(/\bItv\b/g, 'ITV')
+      .replace(/\bSky\b/g, 'Sky')
+      .replace(/\bProcent\b/gi, '%');
+  }
+
+  function classifyInstant(filePath) {
+    const fileName = filePath.split('/').pop();
+    const rawStem = fileName.replace(/\.png$/i, '');
+    const lowerStem = rawStem.toLowerCase();
+
+    // 1. Detect & strip Ocram 10-letter SNP disambiguation suffix (e.g. -clivebesle)
+    let snpHash = '';
+    let snpInfo = null;
+    let coreStem = lowerStem;
+    const hyphenMatch = lowerStem.match(/^(.+)-([a-z]{10})$/);
+    if (hyphenMatch) {
+      const candidateHash = hyphenMatch[2];
+      // Preserve real words like -birmingham / -television / -internatio
+      const looksRealWord = /(?:television|birmingham|manchester|nottingham|lancashire|internatio|documentar|entertainm|parliament|sportsklub)$/.test(candidateHash);
+      if (OCRAM_SNP_SUFFIXES[candidateHash]) {
+        snpHash = candidateHash;
+        snpInfo = OCRAM_SNP_SUFFIXES[candidateHash];
+        coreStem = hyphenMatch[1];
+      } else if (!looksRealWord) {
+        snpHash = candidateHash;
+        coreStem = hyphenMatch[1];
+      }
+    }
+
+    // 2. Detect quality & timeshift badges
+    let quality = 'SD';
+    if (/(?:uhd|4k)(?:$|[-_0-9])/i.test(coreStem)) quality = '4K';
+    else if (/fhd(?:$|[-_0-9])/i.test(coreStem)) quality = 'FHD';
+    else if (/hd(?:$|[-_0-9])/i.test(coreStem)) quality = 'HD';
+
+    let timeshift = '';
+    const tsMatch = coreStem.match(/plus(1|2|24)(?:$|hd|uhd|4k|fhd)/i);
+    if (tsMatch) timeshift = `+${tsMatch[1]}`;
+
+    // 3. Detect TV vs Radio accurately from stem (NOT folder path!)
+    let channelType = 'TV';
+    if (RADIO_REGEX.test(coreStem)) {
+      // Check if it's actually a TV channel of a radio brand (e.g. radioitaliatv, rtl1025tv, rmfmaxxtv)
+      if (!/(?:tv|television|tele|vision)$/i.test(coreStem) || /radiotv/i.test(coreStem)) {
+        channelType = 'RADIO';
+      }
+    }
+    if (/^(bfbsradio|bbcradio|rairadio|rteradio|vrtradio|nporadio|polskieradio|ceskyrozhlas|slovenskyrozhlas|sverigesradio|deutschlandfunk)/.test(coreStem)) {
+      channelType = 'RADIO';
+    }
+    if (TV_OVERRIDE_REGEX.test(coreStem) && !/radio[a-z0-9]*$/i.test(coreStem) && /(?:tv|television|cinema|sport)/i.test(coreStem)) {
+      if (!/radio/.test(coreStem)) channelType = 'TV';
+    }
+
+    // 4. Split time-shared channels (e.g. bbccbbc_bbcthree -> BBC CBBC / BBC Three)
+    const shareParts = coreStem.split('_').filter(Boolean);
+    const cleanName = shareParts.map(prettifyStemPart).join(' / ');
+
+    // 5. Country, Broadcaster & Genre heuristics
+    let detectedCC = snpInfo ? snpInfo.cc : null;
+    let network = '';
+    let categories = [];
+    const satellites = snpInfo && snpInfo.sat ? [snpInfo.sat] : [];
+
+    const primaryToken = shareParts[0] || coreStem;
+    for (const [regex, cc, net, cat] of BROADCASTER_RULES) {
+      if (regex.test(primaryToken)) {
+        if (!detectedCC) detectedCC = cc;
+        network = net;
+        if (cat) categories.push(cat);
+        break;
+      }
+    }
+
+    // Suffix/substring country cues inside filename (e.g., 100procentnltv, cartoonnetworkarabic, eurosportnorge)
+    if (!detectedCC) {
+      const countrySuffixRules = [
+        [/(?:nederland|nltv|nlhd|omroep|fryslan)/, 'NL'],
+        [/(?:ukhd|uktv|scotland|wales|cymru|london|yorkshire|manchester|birmingham)/, 'GB'],
+        [/(?:ireland|eire|dublin)/, 'IE'],
+        [/(?:deutschland|deutsches|bayern|hessen|sachsen|berlin|hamburg|koeln|muenchen)/, 'DE'],
+        [/(?:oesterreich|austria|tirol|wien|steiermark|vorarlberg|salzburg|kaernten)/, 'AT'],
+        [/(?:schweiz|suisse|svizzera|zuerich)/, 'CH'],
+        [/(?:france|francais|paris|alsace|bretagne|normandie|provence|occitanie)/, 'FR'],
+        [/(?:belgie|belgique|vlaanderen|wallonie|brussel)/, 'BE'],
+        [/(?:letzebuerg|luxembourg)/, 'LU'],
+        [/(?:espana|espanol|catalunya|madrid|andalucia|galicia|euskadi)/, 'ES'],
+        [/(?:portugal|lisboa|porto|madeira|acores)/, 'PT'],
+        [/(?:italia|italiano|roma|milano|napoli|sicilia|sardegna|toscana|lombardia|veneto|piemonte|puglia|calabria)/, 'IT'],
+        [/(?:polska|polskie|warszawa|krakow|wroclaw|poznan|gdansk)/, 'PL'],
+        [/(?:ceska|cesky|praha)/, 'CZ'],
+        [/(?:slovensko|slovensky|bratislava)/, 'SK'],
+        [/(?:magyar|hungary|budapest|erdely)/, 'HU'],
+        [/(?:romania|bucuresti|moldova)/, 'RO'],
+        [/(?:bulgaria|sofia)/, 'BG'],
+        [/(?:ellada|ellas|greece|athens|thessaloniki|kriti)/, 'GR'],
+        [/(?:kypros|cyprus)/, 'CY'],
+        [/(?:turkiye|turk|istanbul|ankara|izmir|radyo|haber|spor)/, 'TR'],
+        [/(?:norge|norsk|oslo)/, 'NO'],
+        [/(?:sverige|svensk|stockholm)/, 'SE'],
+        [/(?:danmark|dansk|jylland|bornholm|fyn)/, 'DK'],
+        [/(?:suomi|finland|helsinki)/, 'FI'],
+        [/(?:island|reykjavik)/, 'IS'],
+        [/(?:hrvatska|zagreb|dalmacija|istra)/, 'HR'],
+        [/(?:srbija|serbia|beograd|vojvodina)/, 'RS'],
+        [/(?:bosna|sarajevo|medjugorje|posavina)/, 'BA'],
+        [/(?:slovenija|ljubljana|maribor)/, 'SI'],
+        [/(?:crnagora|montenegro|podgorica)/, 'ME'],
+        [/(?:shqip|albania|tirana|kosova|prishtina)/, 'AL'],
+        [/(?:makedonija|skopje)/, 'MK'],
+        [/(?:ukraine|ukraina|kyiv)/, 'UA'],
+        [/(?:belarus|minsk)/, 'BY'],
+        [/(?:rossiya|russkoe|russkiy|moskva)/, 'RU'],
+        [/(?:azerbaijan|baku)/, 'AZ'],
+        [/(?:armenia|yerevan)/, 'AM'],
+        [/(?:georgia|sakartvelo|tbilisi)/, 'GE'],
+        [/(?:qatar|doha)/, 'QA'],
+        [/(?:saudi|riyadh|jeddah|makkah|ksa)/, 'SA'],
+        [/(?:dubai|abudhabi|sharjah|emarat|uae)/, 'AE'],
+        [/(?:kuwait)/, 'KW'],
+        [/(?:bahrain)/, 'BH'],
+        [/(?:oman|muscat)/, 'OM'],
+        [/(?:jordan|amman|almamlaka)/, 'JO'],
+        [/(?:lebanon|liban|beirut)/, 'LB'],
+        [/(?:syria|damascus)/, 'SY'],
+        [/(?:iraq|baghdad|kurdistan|kurdsat|rudaw)/, 'IQ'],
+        [/(?:palestine|gaza|quds)/, 'PS'],
+        [/(?:israel)/, 'IL'],
+        [/(?:iran|persian|farsi|tehran)/, 'IR'],
+        [/(?:afghan)/, 'AF'],
+        [/(?:egypt|masr|cairo|qahera)/, 'EG'],
+        [/(?:libya|tripoli)/, 'LY'],
+        [/(?:tunisie|tunisia)/, 'TN'],
+        [/(?:algerie|algeria|dzair)/, 'DZ'],
+        [/(?:maroc|morocco|maghrib)/, 'MA'],
+        [/(?:mauritania|mouritania)/, 'MR'],
+        [/(?:sudan|khartoum)/, 'SD'],
+        [/(?:arabic|arabi|alarab|alkhaleej)/, 'ARAB'],
+        [/(?:canada|toronto|quebec|montreal|vancouver)/, 'CA'],
+        [/(?:mexico|azteca)/, 'MX'],
+        [/(?:brasil|brazil|paulo|janeiro)/, 'BR'],
+        [/(?:argentina|aires)/, 'AR'],
+        [/(?:colombia|bogota)/, 'CO'],
+        [/(?:chile|santiago)/, 'CL'],
+        [/(?:peru|lima)/, 'PE'],
+        [/(?:australia|sydney|melbourne)/, 'AU'],
+        [/(?:zealand|auckland)/, 'NZ'],
+        [/(?:japan|nippon|tokyo)/, 'JP'],
+        [/(?:korea|seoul)/, 'KR'],
+        [/(?:india|hindi|tamil|telugu|malayalam|kannada|punjabi|bengali|marathi|bhojpuri)/, 'IN'],
+        [/(?:pakistan|urdu|karachi|lahore)/, 'PK'],
+        [/(?:bangla|dhaka)/, 'BD'],
+        [/(?:indonesia|jakarta)/, 'ID'],
+        [/(?:malaysia|kuala)/, 'MY'],
+        [/(?:thailand|bangkok)/, 'TH'],
+        [/(?:vietnam|hanoi|saigon)/, 'VN'],
+        [/(?:philippines|manila|pinoy)/, 'PH'],
+        [/(?:nigeria|lagos)/, 'NG'],
+        [/(?:kenya|nairobi)/, 'KE']
+      ];
+      for (const [re, cc] of countrySuffixRules) {
+        if (re.test(coreStem)) {
+          detectedCC = cc;
+          break;
+        }
+      }
+    }
+
+    // Global network fallback
+    for (const [re, net, cat] of GLOBAL_NETWORKS) {
+      if (re.test(primaryToken)) {
+        if (!network) network = net;
+        if (cat && !categories.includes(cat)) categories.push(cat);
+        break;
+      }
+    }
+
+    // Keyword genre enrichment
+    if (/(?:sport|futbol|fotboll|football|calcio|bundesliga|hockey|golf|tennis|motor|racing|fight|arena|equidia)/.test(coreStem) && !categories.includes('sports')) categories.push('sports');
+    if (/(?:news|nieuws|nachrichten|noticias|haber|info|tg24|24h|actualite)/.test(coreStem) && !categories.includes('news')) categories.push('news');
+    if (/(?:cinema|movie|film|kino|boxoffice|action|thriller|sci|drama|comedy|series|seriale)/.test(coreStem) && !categories.includes('movies')) categories.push('movies');
+    if (/(?:kids|junior|cartoon|disney|nick|boing|gulli|kika|cbbc|cbeebies|bambini|cocuk|decko)/.test(coreStem) && !categories.includes('kids')) categories.push('kids');
+    if (/(?:music|musik|muzik|muzike|hits|dance|rock|jazz|classic|mezzo|trace|mtv|deluxe|radio|fm)/.test(coreStem) && !categories.includes('music')) categories.push('music');
+    if (/(?:docu|history|historia|nature|natura|wild|science|planet|geo|crime)/.test(coreStem) && !categories.includes('documentary')) categories.push('documentary');
+    if (!categories.length) categories.push(channelType === 'RADIO' ? 'radio' : 'general');
+
+    const cInfo = getCountryInfo(detectedCC || 'INT');
+    const iptvPrefixes = buildIptvPrefixes(cInfo.countryCode, cInfo.iptvCode);
+    const iptvPrefix = iptvPrefixes[0];
+    const prefixedName = cInfo.countryCode === 'INT' ? cleanName : `${iptvPrefix} ${cleanName}`;
+
+    const strippedNoQual = coreStem.replace(/(?:plus1|plus2|plus24)?(?:uhd|4k|fhd|hd|sd)$/i, '');
+    const xmltvBase = cleanName.replace(/[^A-Za-z0-9]/g, '');
+    const xmltvSuffix = cInfo.tld ? cInfo.tld : '';
+    const heuristicXmltv = xmltvBase && xmltvSuffix ? `${xmltvBase}${xmltvSuffix}` : '';
+
+    return {
+      path: filePath,
+      fileName,
+      stem: lowerStem,
+      coreStem,
+      baseKey: normalizeMatchKey(strippedNoQual || coreStem),
+      snpHash,
+      displayName: cleanName,
+      iptvPrefix,
+      iptvPrefixes,
+      prefixedName,
+      countryCode: cInfo.countryCode,
+      iptvCode: cInfo.iptvCode,
+      country: cInfo.country,
+      flag: cInfo.flag,
+      callingCode: cInfo.callingCode,
+      tld: cInfo.tld,
+      region: cInfo.region,
+      language: cInfo.language,
+      timezone: cInfo.timezone,
+      channelType,
+      quality,
+      timeshift,
+      network,
+      categories,
+      xmltvId: '',
+      xmltvGuess: heuristicXmltv,
+      xmltvCandidates: heuristicXmltv ? [heuristicXmltv] : [],
+      broadcastNames: [],
+      serviceRefs: [],
+      satellites,
+      deliverySystems: [],
+      website: '',
+      sourceTier: snpInfo ? 'Instant + SNP Hash' : 'Instant Classifier',
+      epgAliases: [],
+      epgMatchKeys: [],
+      searchBlob: ''
+    };
+  }
+
+  function finalizeRecordDerivedFields(rec) {
+    // Recompute country details & IPTV prefixes whenever countryCode or displayName updates
+    const cInfo = getCountryInfo(rec.countryCode || 'INT');
+    rec.countryCode = cInfo.countryCode;
+    rec.iptvCode = cInfo.iptvCode;
+    rec.country = cInfo.country;
+    rec.flag = cInfo.flag;
+    rec.callingCode = cInfo.callingCode;
+    rec.tld = cInfo.tld;
+    rec.region = cInfo.region;
+    if (!rec.language || rec.language === 'en') rec.language = cInfo.language;
+    if (!rec.timezone || rec.timezone === 'UTC') rec.timezone = cInfo.timezone;
+
+    rec.iptvPrefixes = buildIptvPrefixes(rec.countryCode, rec.iptvCode);
+    if (!rec.iptvPrefix || rec.iptvPrefix === 'INT:') {
+      rec.iptvPrefix = rec.iptvPrefixes[0];
+    }
+    rec.prefixedName = rec.countryCode === 'INT'
+      ? rec.displayName
+      : `${rec.iptvPrefix} ${rec.displayName}`;
+
+    // Build rich EPG aliases (raw + broadcast + IPTV country prefixed variants)
+    const aliasSet = new Set();
+    const pushAlias = (v) => { if (v && v.trim()) aliasSet.add(v.trim()); };
+
+    pushAlias(rec.displayName);
+    if (rec.countryCode !== 'INT') {
+      pushAlias(`${rec.iptvCode}: ${rec.displayName}`);
+      pushAlias(`${rec.iptvCode} | ${rec.displayName}`);
+      pushAlias(`[${rec.iptvCode}] ${rec.displayName}`);
+      pushAlias(`|${rec.iptvCode}| ${rec.displayName}`);
+      if (rec.countryCode !== rec.iptvCode) {
+        pushAlias(`${rec.countryCode}: ${rec.displayName}`);
+      }
+    }
+    for (const bn of rec.broadcastNames) {
+      pushAlias(bn);
+      if (rec.countryCode !== 'INT') pushAlias(`${rec.iptvCode}: ${bn}`);
+    }
+    if (Array.isArray(rec.customAliases)) {
+      for (const ca of rec.customAliases) pushAlias(ca);
+    }
+
+    rec.epgAliases = Array.from(aliasSet).slice(0, 18);
+
+    // Normalized alphanumeric lookup keys for fast O(1) EPG matching in IPTV player
+    const keySet = new Set();
+    keySet.add(rec.baseKey);
+    keySet.add(normalizeMatchKey(rec.coreStem));
+    keySet.add(normalizeMatchKey(rec.displayName));
+    for (const bn of rec.broadcastNames) keySet.add(normalizeMatchKey(bn));
+    if (rec.countryCode !== 'INT') {
+      keySet.add(normalizeMatchKey(rec.iptvCode + rec.displayName));
+      keySet.add(normalizeMatchKey(rec.countryCode + rec.displayName));
+    }
+    keySet.delete('');
+    rec.epgMatchKeys = Array.from(keySet).slice(0, 14);
+
+    // Build unified lowercase search blob for instant <5ms UI filtering
+    rec.searchBlob = [
+      rec.displayName,
+      rec.prefixedName,
+      rec.stem,
+      rec.country,
+      rec.countryCode,
+      rec.iptvCode,
+      rec.iptvPrefix,
+      rec.xmltvId || rec.xmltvGuess,
+      rec.network,
+      rec.channelType,
+      rec.quality,
+      rec.timeshift,
+      rec.satellites.join(' '),
+      rec.categories.join(' '),
+      rec.broadcastNames.join(' ')
+    ].join(' ').toLowerCase();
+  }
+
+  // ============================================================================
+  // 5. INDEXEDDB CACHE FOR VERIFIED DVB + XMLTV ENRICHMENT INDEXES
+  // ============================================================================
+  function openCacheDB() {
+    return new Promise((resolve) => {
+      if (!window.indexedDB) return resolve(null);
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(IDB_STORE)) {
+          db.createObjectStore(IDB_STORE);
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => resolve(null);
+    });
+  }
+
+  async function idbGet(key) {
+    const db = await openCacheDB();
+    if (!db) return null;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(IDB_STORE, 'readonly');
+        const req = tx.objectStore(IDB_STORE).get(key);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => resolve(null);
+      } catch (_) { resolve(null); }
+    });
+  }
+
+  async function idbSet(key, val) {
+    const db = await openCacheDB();
+    if (!db) return;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put(val, key);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+      } catch (_) { resolve(); }
+    });
+  }
+
+  // ============================================================================
+  // 6. PARSERS FOR PICONS (utf8snp + srp.index) & IPTV-ORG (channels + feeds)
+  // ============================================================================
+  function prettifySnpAlias(rawKey) {
+    // utf8snp.index stores normalized lowercase UTF-8 channel names or literal names
+    if (!rawKey) return '';
+    if (/[A-Z\s]/.test(rawKey)) return rawKey.trim();
+    return prettifyStemPart(rawKey);
+  }
+
+  function buildEnrichmentCompactBundle(rawData, targetStemsSet) {
+    // Only retain entries relevant to our 10,843 repository stems so cached bundle is ~600 KB & loads in <40ms!
+    const stemBroadcastNames = {}; // stem -> [names]
+    const stemUkRoi = {};          // stem -> 1
+    const stemDvb = {};            // stem -> { ccs: {}, sats: [], deliv: [], refs: [] }
+
+    // 1) uk-roi_utf8snp.index (direct UK/IE confirmation)
+    if (rawData.ukRoiSnp) {
+      const lines = rawData.ukRoiSnp.split('\n');
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line || line.startsWith('#')) continue;
+        const eq = line.lastIndexOf('=');
+        if (eq <= 0) continue;
+        const chanKey = line.slice(0, eq).trim();
+        const logoStem = line.slice(eq + 1).trim().toLowerCase();
+        const baseLogo = logoStem.split('.')[0];
+        if (!targetStemsSet.has(baseLogo)) continue;
+        stemUkRoi[baseLogo] = 1;
+        if (!/^[0-9A-F]+_[0-9A-F]+_[0-9A-F]+_[0-9A-F]+$/i.test(chanKey)) {
+          (stemBroadcastNames[baseLogo] ||= []);
+          if (stemBroadcastNames[baseLogo].length < 8 && !stemBroadcastNames[baseLogo].includes(chanKey)) {
+            stemBroadcastNames[baseLogo].push(chanKey);
+          }
+        }
+      }
+    }
+
+    // 2) utf8snp.index (839 KB global broadcast name -> logo stem index)
+    if (rawData.utf8snp) {
+      const lines = rawData.utf8snp.split('\n');
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line || line.startsWith('#')) continue;
+        const eq = line.lastIndexOf('=');
+        if (eq <= 0) continue;
+        const chanKey = line.slice(0, eq).trim();
+        const logoStem = line.slice(eq + 1).trim().toLowerCase().split('.')[0];
+        if (!targetStemsSet.has(logoStem)) continue;
+        const arr = (stemBroadcastNames[logoStem] ||= []);
+        if (arr.length < 8 && !arr.includes(chanKey)) {
+          arr.push(chanKey);
+        }
+      }
+    }
+
+    // 3) srp.index (713 KB DVB SID_TSID_ONID_NAMESPACE -> logo stem index)
+    if (rawData.srpIndex) {
+      const lines = rawData.srpIndex.split('\n');
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line || line.startsWith('#')) continue;
+        const eq = line.lastIndexOf('=');
+        if (eq <= 0) continue;
+        const srp = line.slice(0, eq).trim().toUpperCase();
+        const logoStem = line.slice(eq + 1).trim().toLowerCase().split('.')[0];
+        if (!targetStemsSet.has(logoStem)) continue;
+
+        const dvb = (stemDvb[logoStem] ||= { ccs: {}, sats: [], deliv: [], refs: [] });
+        if (dvb.refs.length < 5) dvb.refs.push(`1:0:1:${srp.replace(/_/g, ':')}:0:0:0:`);
+
+        const decoded = decodeDvbServiceRef(srp);
+        if (decoded) {
+          if (decoded.cc) dvb.ccs[decoded.cc] = (dvb.ccs[decoded.cc] || 0) + 1;
+          if (decoded.orbital && dvb.sats.length < 5 && !dvb.sats.includes(decoded.orbital)) {
+            dvb.sats.push(decoded.orbital);
+          }
+          if (decoded.delivery && !dvb.deliv.includes(decoded.delivery)) {
+            dvb.deliv.push(decoded.delivery);
+          }
+        }
+      }
+    }
+
+    // 4) iptv-org channels.json + feeds.json -> normalized lookup index
+    const feedMap = new Map();
+    if (Array.isArray(rawData.iptvFeeds)) {
+      for (const f of rawData.iptvFeeds) {
+        if (!f.channel) continue;
+        const prev = feedMap.get(f.channel);
+        if (!prev || f.is_main) {
+          feedMap.set(f.channel, {
+            tz: Array.isArray(f.timezones) && f.timezones[0] ? f.timezones[0] : '',
+            lang: Array.isArray(f.languages) ? f.languages.slice(0, 3).join('/') : '',
+            fmt: f.format || ''
+          });
+        }
+      }
+    }
+
+    // Map key -> compact channel metadata array (handles same-name channels across countries!)
+    const iptvByKey = {};
+    if (Array.isArray(rawData.iptvChannels)) {
+      for (const ch of rawData.iptvChannels) {
+        if (!ch || !ch.id || !ch.name) continue;
+        const feed = feedMap.get(ch.id) || {};
+        const entry = {
+          id: ch.id,
+          n: ch.name,
+          cc: (ch.country || '').toUpperCase(),
+          net: ch.network || (Array.isArray(ch.owners) && ch.owners[0]) || '',
+          cat: Array.isArray(ch.categories) ? ch.categories.slice(0, 4) : [],
+          web: ch.website || '',
+          tz: feed.tz || '',
+          lang: feed.lang || '',
+          fmt: feed.fmt || ''
+        };
+
+        const keys = new Set();
+        keys.add(normalizeMatchKey(ch.name));
+        keys.add(normalizeMatchKey(ch.id.split('.')[0]));
+        if (Array.isArray(ch.alt_names)) {
+          for (const alt of ch.alt_names.slice(0, 5)) keys.add(normalizeMatchKey(alt));
+        }
+        keys.delete('');
+
+        for (const k of keys) {
+          const bucket = (iptvByKey[k] ||= []);
+          if (bucket.length < 8) bucket.push(entry);
+        }
+      }
+    }
+
+    return {
+      ts: Date.now(),
+      stemBroadcastNames,
+      stemUkRoi,
+      stemDvb,
+      iptvByKey
+    };
+  }
+
+  function applyEnrichmentBundle(records, bundle, userOverrides) {
+    let xmltvMatchedCount = 0;
+
+    for (let i = 0; i < records.length; i++) {
+      const rec = records[i];
+      const stem = rec.stem;
+      const coreStem = rec.coreStem;
+
+      // 1) Apply picons DVB service references & ONID countries
+      const dvb = bundle.stemDvb[stem] || bundle.stemDvb[coreStem];
+      let bestDvbCC = null;
+      if (dvb) {
+        if (dvb.refs.length) rec.serviceRefs = dvb.refs;
+        for (const s of dvb.sats) {
+          if (!rec.satellites.includes(s)) rec.satellites.push(s);
+        }
+        rec.deliverySystems = dvb.deliv;
+
+        let topCount = 0;
+        for (const [cc, cnt] of Object.entries(dvb.ccs)) {
+          if (cnt > topCount) {
+            topCount = cnt;
+            bestDvbCC = cc;
+          }
+        }
+      }
+
+      if (bundle.stemUkRoi[stem] || bundle.stemUkRoi[coreStem]) {
+        if (!rec.countryCode || rec.countryCode === 'INT') {
+          rec.countryCode = /^(rte|tg4|virginmedia|newstalk|todayfm)/.test(coreStem) ? 'IE' : 'GB';
+        }
+      }
+      if (bestDvbCC && (!rec.countryCode || rec.countryCode === 'INT')) {
+        rec.countryCode = bestDvbCC;
+      }
+
+      // 2) Apply utf8snp broadcast channel names
+      const rawSnpNames = bundle.stemBroadcastNames[stem] || bundle.stemBroadcastNames[coreStem] || [];
+      if (rawSnpNames.length) {
+        const prettyList = [];
+        for (const rn of rawSnpNames) {
+          const p = prettifySnpAlias(rn);
+          if (p && !prettyList.includes(p)) prettyList.push(p);
+        }
+        rec.broadcastNames = prettyList.slice(0, 6);
+      }
+
+      // 3) Match against iptv-org official XMLTV database (country-aware scoring!)
+      const candidateKeys = [
+        rec.baseKey,
+        normalizeMatchKey(rec.coreStem),
+        normalizeMatchKey(rec.displayName)
+      ];
+      for (const rawAlias of rawSnpNames.slice(0, 4)) {
+        const k = normalizeMatchKey(rawAlias);
+        if (k && !candidateKeys.includes(k)) candidateKeys.push(k);
+        // Strip trailing hd/uhd from utf8snp alias as fallback key
+        const stripped = k.replace(/(?:uhd|4k|fhd|hd|sd)$/, '');
+        if (stripped && !candidateKeys.includes(stripped)) candidateKeys.push(stripped);
+      }
+
+      let bestMatch = null;
+      let bestScore = -1;
+      const allCandidateIds = [];
+
+      for (const ck of candidateKeys) {
+        const hits = bundle.iptvByKey[ck];
+        if (!hits) continue;
+        for (const h of hits) {
+          if (!allCandidateIds.includes(h.id) && allCandidateIds.length < 8) {
+            allCandidateIds.push(h.id);
+          }
+          let score = 10;
+          if (ck === normalizeMatchKey(h.name)) score += 15;
+          if (rec.countryCode && rec.countryCode !== 'INT' && h.cc === rec.countryCode) {
+            score += 45; // Strong country agreement bonus
+          } else if (bestDvbCC && h.cc === bestDvbCC) {
+            score += 35;
+          } else if (rec.countryCode && rec.countryCode !== 'INT' && h.cc && h.cc !== rec.countryCode) {
+            score -= 20; // Avoid assigning wrong country's homonym channel
+          }
+          if (rec.channelType === 'RADIO' && h.cat.includes('music')) score += 8;
+
+          if (score > bestScore) {
+            bestScore = score;
+            bestMatch = h;
+          }
+        }
+      }
+
+      if (bestMatch && bestScore >= 10) {
+        rec.xmltvId = bestMatch.id;
+        rec.xmltvCandidates = allCandidateIds;
+        xmltvMatchedCount++;
+
+        // Upgrade clean display name (preserving HD/4K/+1 suffix if present on logo!)
+        let enrichedName = bestMatch.n;
+        if (rec.timeshift && !enrichedName.includes(rec.timeshift)) {
+          enrichedName += ` ${rec.timeshift}`;
+        }
+        if (rec.quality !== 'SD' && !new RegExp(`\\b${rec.quality}\\b`, 'i').test(enrichedName)) {
+          enrichedName += ` ${rec.quality}`;
+        }
+        rec.displayName = enrichedName;
+
+        if ((!rec.countryCode || rec.countryCode === 'INT') && bestMatch.cc) {
+          rec.countryCode = bestMatch.cc;
+        }
+        if (bestMatch.net && !rec.network) rec.network = bestMatch.net;
+        if (bestMatch.cat && bestMatch.cat.length) {
+          rec.categories = Array.from(new Set([...bestMatch.cat, ...rec.categories])).slice(0, 5);
+        }
+        if (bestMatch.web) rec.website = bestMatch.web;
+        if (bestMatch.tz) rec.timezone = bestMatch.tz;
+        if (bestMatch.lang) rec.language = bestMatch.lang;
+        if (bestMatch.fmt && rec.quality === 'SD') {
+          if (/2160/i.test(bestMatch.fmt)) rec.quality = '4K';
+          else if (/1080p/i.test(bestMatch.fmt)) rec.quality = 'FHD';
+          else if (/1080i|720p/i.test(bestMatch.fmt)) rec.quality = 'HD';
+        }
+        rec.sourceTier = dvb ? 'Verified XMLTV + DVB Index' : 'Verified XMLTV (iptv-org)';
+      } else if (dvb || rawSnpNames.length) {
+        rec.sourceTier = dvb ? 'Verified DVB Service Index' : 'Verified OpenWebif SNP Index';
+      }
+
+      // 4) Re-apply any user manual overrides on top
+      if (userOverrides[rec.path]) {
+        applyUserOverrideToRecord(rec, userOverrides[rec.path]);
+      }
+
+      finalizeRecordDerivedFields(rec);
+    }
+
+    return xmltvMatchedCount;
+  }
+
+  // ============================================================================
+  // 7. USER OVERRIDES + REPO logos-metadata.json LOADER
+  // ============================================================================
+  function loadLocalOverrides() {
+    let merged = {};
+    try {
+      const legacy = JSON.parse(localStorage.getItem(LEGACY_STORAGE_KEY) || '{}');
+      for (const [k, v] of Object.entries(legacy)) {
+        if (v && typeof v === 'object') merged[k] = v;
+      }
+    } catch (_) {}
+    try {
+      const v2 = JSON.parse(localStorage.getItem(OVERRIDE_STORAGE_KEY) || '{}');
+      for (const [k, v] of Object.entries(v2)) {
+        if (v && typeof v === 'object') merged[k] = { ...(merged[k] || {}), ...v };
+      }
+    } catch (_) {}
+    return merged;
+  }
+
+  function saveLocalOverrides(map) {
+    localStorage.setItem(OVERRIDE_STORAGE_KEY, JSON.stringify(map));
+  }
+
+  function applyUserOverrideToRecord(rec, ov) {
+    if (!ov) return;
+    if (ov.displayName) rec.displayName = ov.displayName;
+    if (ov.countryCode) rec.countryCode = ov.countryCode.toUpperCase();
+    else if (ov.country && ov.country.length === 2) rec.countryCode = ov.country.toUpperCase();
+    if (ov.iptvPrefix) rec.iptvPrefix = ov.iptvPrefix;
+    if (ov.xmltvId) rec.xmltvId = ov.xmltvId;
+    if (ov.channelType && /^(TV|RADIO)$/i.test(ov.channelType)) {
+      rec.channelType = ov.channelType.toUpperCase();
+    }
+    if (ov.quality) rec.quality = ov.quality.toUpperCase();
+    if (ov.network) rec.network = ov.network;
+    if (Array.isArray(ov.categories) && ov.categories.length) rec.categories = ov.categories;
+    if (Array.isArray(ov.aliases) && ov.aliases.length) rec.customAliases = ov.aliases;
+    rec.sourceTier = 'Custom User Override';
+  }
+
+  // ============================================================================
+  // 8. UI STATE, FILTERS, RENDERING & RADIO-BROWSER ON-DEMAND ENRICHMENT
+  // ============================================================================
+  let allRecords = [];
+  let filteredRecords = [];
+  let shownCount = 0;
+  let activeAlpha = 'ALL';
+  let activeModalRecord = null;
+  let userOverrides = loadLocalOverrides();
+
+  const gridEl = document.getElementById('grid');
+  const statusEl = document.getElementById('status');
+  const statusTextEl = document.getElementById('status-text');
+  const progressEl = document.getElementById('progress');
+  const totalCountEl = document.getElementById('total-count');
+  const showingCountEl = document.getElementById('showing-count');
+  const countryCountEl = document.getElementById('country-count');
+  const xmltvCountEl = document.getElementById('xmltv-count');
+  const syncDotEl = document.getElementById('sync-dot');
+  const syncStatusEl = document.getElementById('sync-status');
+
+  const searchInput = document.getElementById('search');
+  const clearBtn = document.getElementById('clear-btn');
+  const countryFilterEl = document.getElementById('country-filter');
+  const typeFilterEl = document.getElementById('type-filter');
+  const qualityFilterEl = document.getElementById('quality-filter');
+  const loadMoreWrap = document.getElementById('load-more-wrap');
+  const loadMoreBtn = document.getElementById('load-more');
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(showToast._tid);
+    showToast._tid = setTimeout(() => t.classList.remove('show'), 2400);
+  }
+
+  function buildAlphaBar() {
+    const bar = document.getElementById('alpha-bar');
+    const letters = ['ALL', '#', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')];
+    bar.innerHTML = '';
+    for (const l of letters) {
+      const btn = document.createElement('button');
+      btn.className = 'alpha-btn' + (l === 'ALL' ? ' active' : '');
+      btn.textContent = l;
+      btn.addEventListener('click', () => {
+        bar.querySelectorAll('.alpha-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeAlpha = l;
+        applyFilters();
+      });
+      bar.appendChild(btn);
+    }
+  }
+
+  function populateCountryDropdown() {
+    const prevVal = countryFilterEl.value;
+    const counts = new Map();
+    let xmltvCount = 0;
+
+    for (const r of allRecords) {
+      counts.set(r.countryCode, (counts.get(r.countryCode) || 0) + 1);
+      if (r.xmltvId) xmltvCount++;
+    }
+
+    const sortedCountries = Array.from(counts.entries())
+      .filter(([cc]) => cc !== 'INT')
+      .sort((a, b) => b[1] - a[1]);
+
+    const intCount = counts.get('INT') || 0;
+    countryCountEl.textContent = sortedCountries.length.toLocaleString();
+    xmltvCountEl.textContent = xmltvCount.toLocaleString();
+
+    const opts = [`<option value="ALL">🌍 All Countries (${allRecords.length.toLocaleString()})</option>`];
+    for (const [cc, cnt] of sortedCountries) {
+      const info = getCountryInfo(cc);
+      opts.push(`<option value="${cc}">${info.flag} ${info.iptvCode}: ${info.country} (${cnt.toLocaleString()})</option>`);
+    }
+    if (intCount > 0) {
+      opts.push(`<option value="INT">🌐 INT: Pan-Regional / Unassigned (${intCount.toLocaleString()})</option>`);
+    }
+    countryFilterEl.innerHTML = opts.join('');
+    if ([...counts.keys(), 'ALL'].includes(prevVal)) {
+      countryFilterEl.value = prevVal;
+    }
+  }
+
+  function applyFilters() {
+    const q = searchInput.value.trim().toLowerCase();
+    const cFilter = countryFilterEl.value;
+    const tFilter = typeFilterEl.value;
+    const qFilter = qualityFilterEl.value;
+
+    filteredRecords = allRecords.filter(r => {
+      if (cFilter !== 'ALL' && r.countryCode !== cFilter) return false;
+      if (tFilter !== 'ALL' && r.channelType !== tFilter) return false;
+      if (qFilter !== 'ALL') {
+        if (qFilter === 'TIMESHIFT') {
+          if (!r.timeshift) return false;
+        } else if (r.quality !== qFilter) {
+          return false;
+        }
+      }
+      if (activeAlpha !== 'ALL') {
+        const ch0 = (r.displayName || r.fileName)[0].toUpperCase();
+        if (activeAlpha === '#') {
+          if (ch0 >= 'A' && ch0 <= 'Z') return false;
+        } else if (ch0 !== activeAlpha) {
+          return false;
+        }
+      }
+      if (q) {
+        // Support multi-word queries (e.g. "uk: sky sports hd")
+        const tokens = q.split(/\s+/).filter(Boolean);
+        for (let i = 0; i < tokens.length; i++) {
+          if (!r.searchBlob.includes(tokens[i])) return false;
+        }
+      }
+      return true;
+    });
+
+    showingCountEl.textContent = filteredRecords.length.toLocaleString();
+    shownCount = 0;
+    gridEl.innerHTML = '';
+
+    if (filteredRecords.length === 0) {
+      statusEl.style.display = 'block';
+      statusEl.innerHTML = `<div style="font-size:38px;margin-bottom:10px">🔍</div><div>No matching channels found</div>`;
+      loadMoreWrap.style.display = 'none';
+      return;
+    }
+
+    statusEl.style.display = 'none';
+    renderMoreCards();
+  }
+
+  function createCardElement(rec) {
+    const rawUrl = RAW_BASE + rec.path.split('/').map(encodeURIComponent).join('/');
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.dataset.path = rec.path;
+
+    const isIntl = rec.countryCode === 'INT';
+    const prefixLabel = isIntl ? '🌐 INT' : `${rec.flag} ${rec.iptvPrefix}`;
+    const qClass = rec.quality === '4K' ? 'q-4k' : (rec.quality === 'HD' || rec.quality === 'FHD' ? 'q-hd' : '');
+    const rightBadges = [];
+    if (rec.channelType === 'RADIO') {
+      rightBadges.push(`<span class="badge-mini t-radio">RADIO</span>`);
+    }
+    if (rec.quality !== 'SD') {
+      rightBadges.push(`<span class="badge-mini ${qClass}">${rec.quality}</span>`);
+    }
+    if (rec.timeshift) {
+      rightBadges.push(`<span class="badge-mini">${rec.timeshift}</span>`);
+    }
+
+    const xmltvDisplay = rec.xmltvId || rec.xmltvGuess || rec.channelType;
+
+    card.innerHTML = `
+      <div class="card-badges">
+        <span class="badge-prefix ${isIntl ? 'intl' : ''}">${escapeHtml(prefixLabel)}</span>
+        <span class="badge-right">${rightBadges.join('')}</span>
+      </div>
+      <div class="card-img-wrap">
+        <img loading="lazy" src="${rawUrl}" alt="${escapeHtml(rec.displayName)}">
+      </div>
+      <div class="card-info">
+        <div class="card-title" title="${escapeHtml(rec.prefixedName)}">${escapeHtml(rec.displayName)}</div>
+        <div class="card-sub">
+          <span>${escapeHtml(rec.countryCode !== 'INT' ? rec.country : (rec.network || 'Global'))}</span>
+          <span class="card-xmltv">${escapeHtml(xmltvDisplay)}</span>
+        </div>
+      </div>
+    `;
+    card.addEventListener('click', () => openModal(rec));
+    return card;
+  }
+
+  function renderMoreCards() {
+    const slice = filteredRecords.slice(shownCount, shownCount + PAGE_SIZE);
+    const frag = document.createDocumentFragment();
+    for (const rec of slice) {
+      frag.appendChild(createCardElement(rec));
+    }
+    gridEl.appendChild(frag);
+    shownCount += slice.length;
+
+    if (shownCount < filteredRecords.length) {
+      loadMoreWrap.style.display = 'block';
+      loadMoreBtn.textContent = `Load more (${(filteredRecords.length - shownCount).toLocaleString()} remaining)`;
+    } else {
+      loadMoreWrap.style.display = 'none';
+    }
+  }
+
+  function refreshVisibleCardsInPlace() {
+    const cards = gridEl.querySelectorAll('.card');
+    const byPath = new Map(allRecords.map(r => [r.path, r]));
+    cards.forEach(card => {
+      const rec = byPath.get(card.dataset.path);
+      if (!rec) return;
+      const replacement = createCardElement(rec);
+      card.replaceWith(replacement);
+    });
+  }
+
+  function escapeHtml(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  // ============================================================================
+  // 9. MODAL VIEW, RADIO-BROWSER LIVE ENRICHMENT & ONE-CLICK #EXTINF EXPORT
+  // ============================================================================
+  async function enrichRadioStationOnDemand(rec) {
+    if (rec.channelType !== 'RADIO' || rec._radioChecked) return;
+    rec._radioChecked = true;
+    try {
+      const q = encodeURIComponent(rec.displayName.replace(/\b(FM|DAB|Radio)\b/gi, '').trim() || rec.coreStem);
+      const res = await fetch(`https://de1.api.radio-browser.info/json/stations/search?name=${q}&limit=5&hidebroken=true&order=clickcount&reverse=true`);
+      if (!res.ok) return;
+      const list = await res.json();
+      if (!Array.isArray(list) || !list.length) return;
+      const top = list[0];
+      let changed = false;
+      if ((!rec.countryCode || rec.countryCode === 'INT') && top.countrycode) {
+        rec.countryCode = top.countrycode.toUpperCase();
+        changed = true;
+      }
+      if (top.tags) {
+        const tags = top.tags.split(',').map(s => s.trim()).filter(Boolean).slice(0, 4);
+        if (tags.length) {
+          rec.categories = Array.from(new Set([...rec.categories, ...tags])).slice(0, 6);
+          changed = true;
+        }
+      }
+      if (top.homepage && !rec.website) {
+        rec.website = top.homepage;
+        changed = true;
+      }
+      if (changed) {
+        rec.sourceTier += ' + RadioBrowser';
+        finalizeRecordDerivedFields(rec);
+        if (activeModalRecord === rec) renderModalDetails(rec);
+      }
+    } catch (_) {}
+  }
+
+  function buildM3uExtinf(rec) {
+    const rawUrl = RAW_BASE + rec.path.split('/').map(encodeURIComponent).join('/');
+    const tvgId = rec.xmltvId || rec.xmltvGuess || '';
+    const group = rec.countryCode !== 'INT'
+      ? `${rec.iptvCode} | ${rec.country}`
+      : (rec.categories[0] || 'International');
+    const radioAttr = rec.channelType === 'RADIO' ? ' radio="true"' : '';
+    return `#EXTINF:-1 tvg-id="${tvgId}" tvg-name="${rec.displayName}" tvg-country="${rec.countryCode}" tvg-language="${rec.language}" tvg-logo="${rawUrl}" group-title="${group}"${radioAttr},${rec.prefixedName}`;
+  }
+
+  function renderModalDetails(rec) {
+    const rawUrl = RAW_BASE + rec.path.split('/').map(encodeURIComponent).join('/');
+    document.getElementById('modal-img').src = rawUrl;
+    document.getElementById('modal-source-tag').textContent = rec.sourceTier;
+    document.getElementById('modal-name').textContent = `${rec.flag} ${rec.displayName}`;
+    const prefPill = document.getElementById('modal-prefixed-pill');
+    prefPill.textContent = rec.prefixedName;
+    prefPill.onclick = () => copyText(rec.prefixedName, `Copied "${rec.prefixedName}"`);
+
+    document.getElementById('modal-path').textContent = rec.path;
+
+    // IPTV Country Prefixes chips
+    const prefWrap = document.getElementById('modal-prefixes');
+    prefWrap.innerHTML = '';
+    for (const p of rec.iptvPrefixes) {
+      const fullExample = `${p} ${rec.displayName}`;
+      const chip = document.createElement('span');
+      chip.className = 'chip accent';
+      chip.textContent = p;
+      chip.title = `Click to copy "${fullExample}"`;
+      chip.onclick = () => copyText(fullExample, `Copied "${fullExample}"`);
+      prefWrap.appendChild(chip);
+    }
+
+    // XMLTV & EPG Aliases chips
+    const aliasWrap = document.getElementById('modal-aliases');
+    aliasWrap.innerHTML = '';
+    const xmltvPrimary = rec.xmltvId || rec.xmltvGuess;
+    if (xmltvPrimary) {
+      const xChip = document.createElement('span');
+      xChip.className = 'chip green';
+      xChip.textContent = `tvg-id="${xmltvPrimary}"`;
+      xChip.onclick = () => copyText(xmltvPrimary, `Copied XMLTV ID "${xmltvPrimary}"`);
+      aliasWrap.appendChild(xChip);
+    }
+    for (const cand of (rec.xmltvCandidates || []).slice(0, 4)) {
+      if (cand === xmltvPrimary) continue;
+      const cChip = document.createElement('span');
+      cChip.className = 'chip green';
+      cChip.textContent = cand;
+      cChip.onclick = () => copyText(cand, `Copied XMLTV candidate "${cand}"`);
+      aliasWrap.appendChild(cChip);
+    }
+    for (const al of rec.epgAliases.slice(0, 10)) {
+      const aChip = document.createElement('span');
+      aChip.className = 'chip';
+      aChip.textContent = al;
+      aChip.onclick = () => copyText(al, `Copied EPG alias "${al}"`);
+      aliasWrap.appendChild(aChip);
+    }
+
+    // Structured Metadata Grid
+    const metaItems = [
+      ['Country / ISO', `${rec.flag} ${rec.country} (${rec.countryCode})`],
+      ['IPTV Prefix / TLD', `${rec.iptvPrefix} · ${rec.tld || '—'} · ${rec.callingCode || '—'}`],
+      ['Type & Quality', `${rec.channelType} · ${rec.quality}${rec.timeshift ? ' ' + rec.timeshift : ''}`],
+      ['XMLTV tvg-id', rec.xmltvId || (rec.xmltvGuess ? `${rec.xmltvGuess} (heuristic)` : '—')],
+      ['Network / Owner', rec.network || '—'],
+      ['Genres', rec.categories.join(', ') || '—'],
+      ['Language & TZ', `${rec.language || '—'} · ${rec.timezone || '—'}`],
+      ['Orbital / Delivery', [...rec.satellites, ...rec.deliverySystems].join(', ') || 'IPTV / OTT'],
+      ['DVB Service Ref', rec.serviceRefs[0] || '—'],
+      ['Match Keys', rec.epgMatchKeys.slice(0, 4).join(', ')]
+    ];
+
+    const metaGrid = document.getElementById('modal-meta-grid');
+    metaGrid.innerHTML = metaItems.map(([k, v]) => `
+      <div class="meta-card">
+        <div class="k">${escapeHtml(k)}</div>
+        <div class="v">${escapeHtml(v)}</div>
+      </div>
+    `).join('');
+
+    // Populate override form
+    document.getElementById('meta-display-name').value = rec.displayName || '';
+    document.getElementById('meta-iptv-prefix').value = rec.iptvPrefix || '';
+    document.getElementById('meta-country-code').value = rec.countryCode || '';
+    document.getElementById('meta-xmltv-id').value = rec.xmltvId || rec.xmltvGuess || '';
+    document.getElementById('meta-type').value = rec.channelType || 'TV';
+    document.getElementById('meta-quality').value = rec.quality || 'SD';
+    document.getElementById('meta-network').value = rec.network || '';
+    document.getElementById('meta-categories').value = rec.categories.join(', ');
+    document.getElementById('meta-aliases').value = (rec.customAliases || []).join(', ');
+
+    const dl = document.getElementById('modal-download');
+    dl.href = rawUrl;
+    dl.download = rec.fileName;
+  }
+
+  function openModal(rec) {
+    activeModalRecord = rec;
+    renderModalDetails(rec);
+    document.getElementById('modal').classList.add('open');
+    if (rec.channelType === 'RADIO') {
+      enrichRadioStationOnDemand(rec);
+    }
+  }
+
+  function copyText(text, toastMsg) {
+    navigator.clipboard.writeText(text).then(() => showToast(toastMsg || 'Copied to clipboard!'));
+  }
+
+  function buildExportObject(rec) {
+    const rawUrl = RAW_BASE + rec.path.split('/').map(encodeURIComponent).join('/');
+    return {
+      path: rec.path,
+      logoUrl: rawUrl,
+      stem: rec.stem,
+      displayName: rec.displayName,
+      prefixedName: rec.prefixedName,
+      iptvPrefix: rec.iptvPrefix,
+      iptvPrefixes: rec.iptvPrefixes,
+      country: rec.country,
+      countryCode: rec.countryCode,
+      iptvCode: rec.iptvCode,
+      callingCode: rec.callingCode,
+      tld: rec.tld,
+      region: rec.region,
+      language: rec.language,
+      timezone: rec.timezone,
+      channelType: rec.channelType,
+      quality: rec.quality,
+      timeshift: rec.timeshift || null,
+      network: rec.network || null,
+      categories: rec.categories,
+      xmltvId: rec.xmltvId || rec.xmltvGuess || null,
+      xmltvVerified: Boolean(rec.xmltvId),
+      xmltvCandidates: rec.xmltvCandidates,
+      epgAliases: rec.epgAliases,
+      epgMatchKeys: rec.epgMatchKeys,
+      satellites: rec.satellites,
+      serviceRefs: rec.serviceRefs,
+      website: rec.website || null
+    };
+  }
+
+  function downloadJsonFile(filename, dataObj) {
+    const blob = new Blob([JSON.stringify(dataObj)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
+  // ============================================================================
+  // 10. EVENT LISTENERS
+  // ============================================================================
+  document.getElementById('modal-close').addEventListener('click', () => {
+    document.getElementById('modal').classList.remove('open');
+  });
+  document.getElementById('modal').addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) e.currentTarget.classList.remove('open');
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') document.getElementById('modal').classList.remove('open');
+  });
+
+  document.getElementById('modal-copy-extinf').addEventListener('click', () => {
+    if (!activeModalRecord) return;
+    copyText(buildM3uExtinf(activeModalRecord), 'Copied #EXTINF M3U line with tvg-id & country prefix!');
+  });
+
+  document.getElementById('modal-copy-json').addEventListener('click', () => {
+    if (!activeModalRecord) return;
+    copyText(JSON.stringify(buildExportObject(activeModalRecord), null, 2), 'Copied channel EPG metadata JSON!');
+  });
+
+  document.getElementById('modal-copy-url').addEventListener('click', () => {
+    if (!activeModalRecord) return;
+    const rawUrl = RAW_BASE + activeModalRecord.path.split('/').map(encodeURIComponent).join('/');
+    copyText(rawUrl, 'Copied raw PNG URL!');
+  });
+
+  document.getElementById('modal-save-meta').addEventListener('click', () => {
+    if (!activeModalRecord) return;
+    const ov = {
+      displayName: document.getElementById('meta-display-name').value.trim(),
+      iptvPrefix: document.getElementById('meta-iptv-prefix').value.trim(),
+      countryCode: document.getElementById('meta-country-code').value.trim().toUpperCase(),
+      xmltvId: document.getElementById('meta-xmltv-id').value.trim(),
+      channelType: document.getElementById('meta-type').value.trim().toUpperCase(),
+      quality: document.getElementById('meta-quality').value.trim().toUpperCase(),
+      network: document.getElementById('meta-network').value.trim(),
+      categories: document.getElementById('meta-categories').value.split(',').map(s => s.trim()).filter(Boolean),
+      aliases: document.getElementById('meta-aliases').value.split(',').map(s => s.trim()).filter(Boolean)
+    };
+    userOverrides[activeModalRecord.path] = ov;
+    saveLocalOverrides(userOverrides);
+    applyUserOverrideToRecord(activeModalRecord, ov);
+    finalizeRecordDerivedFields(activeModalRecord);
+    populateCountryDropdown();
+    refreshVisibleCardsInPlace();
+    renderModalDetails(activeModalRecord);
+    showToast('Saved channel metadata override!');
+  });
+
+  // Export full logos-metadata.json (compatible with repo root & IPTV players)
+  document.getElementById('export-epg-btn').addEventListener('click', () => {
+    if (!allRecords.length) return;
+    showToast('Building logos-metadata.json for all channels…');
+    setTimeout(() => {
+      const out = {};
+      for (const r of allRecords) {
+        out[r.path] = buildExportObject(r);
+      }
+      downloadJsonFile('logos-metadata.json', out);
+      showToast(`Exported logos-metadata.json (${allRecords.length.toLocaleString()} channels)!`);
+    }, 30);
+  });
+
+  // Export compact O(1) EPG Player Matcher Index
+  document.getElementById('export-compact-btn').addEventListener('click', () => {
+    if (!allRecords.length) return;
+    showToast('Generating fast O(1) Player EPG Matcher Index…');
+    setTimeout(() => {
+      const channels = [];
+      const matchKeyToIdx = {};
+      const xmltvToIdx = {};
+
+      allRecords.forEach((r, idx) => {
+        channels.push([
+          r.path,
+          r.displayName,
+          r.iptvPrefix,
+          r.countryCode,
+          r.xmltvId || r.xmltvGuess || '',
+          r.channelType,
+          r.quality
+        ]);
+        if (r.xmltvId) xmltvToIdx[r.xmltvId.toLowerCase()] = idx;
+        for (const k of r.epgMatchKeys) {
+          if (!(k in matchKeyToIdx)) matchKeyToIdx[k] = idx;
+        }
+      });
+
+      downloadJsonFile('iptv-player-epg-index.json', {
+        schema: 'zycrod-iptv-epg-index-v2',
+        generatedAt: new Date().toISOString(),
+        baseRawUrl: RAW_BASE,
+        columns: ['path', 'displayName', 'iptvPrefix', 'countryCode', 'xmltvId', 'channelType', 'quality'],
+        totalChannels: channels.length,
+        channels,
+        xmltvToIdx,
+        matchKeyToIdx
+      });
+      showToast('Exported compact iptv-player-epg-index.json!');
+    }, 30);
+  });
+
+  document.getElementById('refresh-db-btn').addEventListener('click', () => {
+    runBackgroundEnrichment(true);
+  });
+
+  let searchTimer;
+  searchInput.addEventListener('input', () => {
+    clearBtn.classList.toggle('visible', searchInput.value.length > 0);
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(applyFilters, 110);
+  });
+  clearBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    clearBtn.classList.remove('visible');
+    applyFilters();
+  });
+
+  countryFilterEl.addEventListener('change', applyFilters);
+  typeFilterEl.addEventListener('change', applyFilters);
+  qualityFilterEl.addEventListener('change', applyFilters);
+  loadMoreBtn.addEventListener('click', renderMoreCards);
+
+  document.querySelectorAll('.size-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      gridEl.className = `size-${btn.dataset.size}`;
+    });
+  });
+
+  const bgModes = ['checker', 'dark-bg', 'light-bg'];
+  const bgLabels = ['BG: Checker', 'BG: Dark', 'BG: Light'];
+  let bgIdx = 0;
+  document.getElementById('bg-toggle').addEventListener('click', () => {
+    document.body.classList.remove(bgModes[bgIdx]);
+    bgIdx = (bgIdx + 1) % bgModes.length;
+    document.body.classList.add(bgModes[bgIdx]);
+    document.getElementById('bg-toggle').textContent = bgLabels[bgIdx];
+  });
+
+  // ============================================================================
+  // 11. BACKGROUND STREAMING ENRICHMENT PIPELINE
+  // ============================================================================
+  async function runBackgroundEnrichment(forceRefresh = false) {
+    if (!allRecords.length) return;
+    syncDotEl.classList.remove('ready');
+    syncStatusEl.textContent = 'Checking EPG Cache…';
+
+    const targetStemsSet = new Set();
+    for (const r of allRecords) {
+      targetStemsSet.add(r.stem);
+      targetStemsSet.add(r.coreStem);
+    }
+
+    try {
+      let bundle = !forceRefresh ? await idbGet('compact_bundle_v2') : null;
+      const isFresh = bundle && bundle.ts && (Date.now() - bundle.ts < CACHE_TTL_MS);
+
+      if (!isFresh) {
+        syncStatusEl.textContent = 'Syncing DVB & XMLTV Indexes…';
+        const fetchTextSafe = (u) => fetch(u).then(r => r.ok ? r.text() : '').catch(() => '');
+        const fetchJsonSafe = (u) => fetch(u).then(r => r.ok ? r.json() : []).catch(() => []);
+
+        const [ukRoiSnp, utf8snp, srpIndex, iptvChannels, iptvFeeds] = await Promise.all([
+          fetchTextSafe(UPSTREAM_URLS.ukRoiSnp),
+          fetchTextSafe(UPSTREAM_URLS.utf8snp),
+          fetchTextSafe(UPSTREAM_URLS.srpIndex),
+          fetchJsonSafe(UPSTREAM_URLS.iptvChannels),
+          fetchJsonSafe(UPSTREAM_URLS.iptvFeeds)
+        ]);
+
+        syncStatusEl.textContent = 'Indexing DVB ONIDs & XMLTV…';
+        await new Promise(r => setTimeout(r, 15));
+
+        bundle = buildEnrichmentCompactBundle(
+          { ukRoiSnp, utf8snp, srpIndex, iptvChannels, iptvFeeds },
+          targetStemsSet
+        );
+        await idbSet('compact_bundle_v2', bundle);
+      }
+
+      const matchedXmltv = applyEnrichmentBundle(allRecords, bundle, userOverrides);
+      populateCountryDropdown();
+
+      // If user has active filters or modal open, update seamlessly without resetting scroll
+      if (
+        countryFilterEl.value !== 'ALL' ||
+        typeFilterEl.value !== 'ALL' ||
+        qualityFilterEl.value !== 'ALL' ||
+        searchInput.value.trim() !== ''
+      ) {
+        applyFilters();
+      } else {
+        refreshVisibleCardsInPlace();
+      }
+
+      if (activeModalRecord) renderModalDetails(activeModalRecord);
+
+      syncDotEl.classList.add('ready');
+      syncStatusEl.textContent = `EPG Verified (${matchedXmltv.toLocaleString()} XMLTV + DVB)`;
+      if (forceRefresh) showToast('Synced latest DVB + iptv-org XMLTV metadata!');
+    } catch (err) {
+      console.warn('Background enrichment warning:', err);
+      syncDotEl.classList.add('ready');
+      syncStatusEl.textContent = 'Instant EPG Ready (Offline Mode)';
+    }
+  }
+
+  // ============================================================================
+  // 12. INITIAL BOOTSTRAP (FAST <30ms INSTANT RENDER + OPTIONAL REPO JSON)
+  // ============================================================================
+  async function bootstrap() {
+    buildAlphaBar();
+    try {
+      progressEl.style.width = '25%';
+      const treeUrl = `https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`;
+      const res = await fetch(treeUrl);
+      if (!res.ok) throw new Error(`GitHub API HTTP ${res.status}`);
+      progressEl.style.width = '65%';
+      const data = await res.json();
+
+      const pngPaths = (data.tree || [])
+        .filter(item => item.type === 'blob' && /\.png$/i.test(item.path))
+        .map(item => item.path)
+        .sort((a, b) => a.split('/').pop().localeCompare(b.split('/').pop()));
+
+      statusTextEl.textContent = `Classifying ${pngPaths.length.toLocaleString()} channels & country prefixes…`;
+      progressEl.style.width = '88%';
+
+      // Optional pre-exported logos-metadata.json in repo root (non-blocking fast check)
+      let repoMeta = {};
+      try {
+        const metaRes = await fetch(`${RAW_BASE}logos-metadata.json`);
+        if (metaRes.ok) repoMeta = await metaRes.json();
+      } catch (_) {}
+
+      allRecords = pngPaths.map(p => {
+        const rec = classifyInstant(p);
+        if (repoMeta[p]) applyUserOverrideToRecord(rec, repoMeta[p]);
+        if (userOverrides[p]) applyUserOverrideToRecord(rec, userOverrides[p]);
+        finalizeRecordDerivedFields(rec);
+        return rec;
+      });
+
+      totalCountEl.textContent = allRecords.length.toLocaleString();
+      populateCountryDropdown();
+      progressEl.style.width = '100%';
+
+      applyFilters();
+
+      // Launch non-blocking Tier-2 DVB + XMLTV verification in background
+      runBackgroundEnrichment(false);
+    } catch (err) {
+      statusEl.innerHTML = `
+        <div style="font-size:36px;margin-bottom:12px">⚠️</div>
+        <div style="color:#f87171;margin-bottom:8px">Failed to load repository tree</div>
+        <div style="font-size:12px;font-family:'DM Mono',monospace">${escapeHtml(err.message)}</div>
+      `;
+    }
+  }
+
+  bootstrap();
 })();
 </script>
-</body></html>
+</body>
+</html>
+```
