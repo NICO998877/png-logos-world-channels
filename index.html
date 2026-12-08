@@ -1,302 +1,100 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <meta name="description" content="Browse, search and copy direct image URLs from the PNG Logos World Channels collection.">
-  <title>World Channel Logos</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg:#0b1120; --panel:#121c2e; --panel2:#18243a; --line:#283750;
-      --text:#edf3ff; --muted:#9aabc4; --accent:#69a7ff; --accent2:#8bdbca;
-      --shadow:0 14px 40px rgba(0,0,0,.28);
-    }
-    * { box-sizing:border-box; }
-    body {
-      margin:0; min-height:100vh; color:var(--text);
-      font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-      background:radial-gradient(ellipse at top,#172744 0,#0b1120 48rem);
-    }
-    a { color:inherit; }
-    .wrap { width:min(1440px,calc(100% - 36px)); margin:0 auto; }
-    header { padding:44px 0 24px; }
-    .eyebrow { color:var(--accent2); font-size:.78rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
-    h1 { margin:8px 0 8px; font-size:clamp(2rem,5vw,3.5rem); line-height:1.05; letter-spacing:-.045em; }
-    .intro { color:var(--muted); max-width:720px; margin:0; }
-    .toolbar {
-      position:sticky; top:0; z-index:5; padding:14px 0;
-      background:rgba(11,17,32,.9); backdrop-filter:blur(16px);
-      border-top:1px solid rgba(40,55,80,.55); border-bottom:1px solid var(--line);
-    }
-    .controls { display:grid; grid-template-columns:minmax(220px,1fr) 190px 150px auto; gap:10px; }
-    input,select,button {
-      min-height:44px; border:1px solid var(--line); border-radius:11px;
-      background:var(--panel); color:var(--text); font:inherit;
-    }
-    input,select { width:100%; padding:0 13px; outline:none; }
-    input:focus,select:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(105,167,255,.13); }
-    button { cursor:pointer; padding:0 14px; font-weight:700; transition:.15s ease; }
-    button:hover { border-color:var(--accent); transform:translateY(-1px); }
-    button.primary { background:var(--accent); border-color:var(--accent); color:#071426; }
-    button.small { min-height:34px; padding:0 10px; font-size:.8rem; border-radius:9px; }
-    .statusbar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; padding:18px 0 12px; color:var(--muted); font-size:.9rem; }
-    .statusbar strong { color:var(--text); }
-    .status { display:flex; align-items:center; gap:8px; }
-    .dot { width:8px; height:8px; border-radius:50%; background:#e5b65c; }
-    .dot.ok { background:#53d6a1; } .dot.bad { background:#ff7777; }
-    .letters { display:flex; flex-wrap:wrap; gap:7px; padding:4px 0 20px; }
-    .letters button { min-width:36px; padding:0 10px; min-height:34px; color:var(--muted); }
-    .letters button.active { color:#071426; background:var(--accent); border-color:var(--accent); }
-    .sectionhead { display:flex; align-items:end; justify-content:space-between; gap:14px; margin:8px 0 16px; }
-    .sectionhead h2 { margin:0; font-size:1.25rem; }
-    .sectionhead p { margin:3px 0 0; color:var(--muted); font-size:.88rem; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:14px; padding-bottom:48px; }
-    .card {
-      min-width:0; padding:12px; border:1px solid var(--line); border-radius:15px;
-      background:linear-gradient(160deg,rgba(24,36,58,.96),rgba(16,26,43,.96));
-      box-shadow:0 5px 20px rgba(0,0,0,.12); display:flex; flex-direction:column; gap:10px;
-    }
-    .preview {
-      height:132px; display:grid; place-items:center; overflow:hidden; border-radius:10px;
-      background:linear-gradient(135deg,#f4f6fa,#e5eaf2); cursor:zoom-in;
-    }
-    .preview img { display:block; max-width:92%; max-height:112px; object-fit:contain; }
-    .filename { overflow-wrap:anywhere; font-weight:700; font-size:.88rem; }
-    .folder { color:var(--muted); font-size:.75rem; overflow-wrap:anywhere; }
-    .actions { display:flex; gap:7px; margin-top:auto; }
-    .actions button { flex:1; }
-    .empty,.error {
-      padding:32px; text-align:center; border:1px dashed var(--line); border-radius:15px;
-      color:var(--muted); background:rgba(18,28,46,.6);
-    }
-    .error { color:#ffb6b6; }
-    footer { border-top:1px solid var(--line); padding:22px 0 34px; color:var(--muted); font-size:.82rem; }
-    .modal { position:fixed; inset:0; z-index:20; display:none; place-items:center; padding:20px; background:rgba(0,0,0,.82); }
-    .modal.open { display:grid; }
-    .modalbox { width:min(760px,100%); background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:16px; box-shadow:var(--shadow); }
-    .modalhead { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; }
-    .modalhead strong { overflow-wrap:anywhere; }
-    .modalimg { min-height:220px; max-height:65vh; display:grid; place-items:center; background:#f2f4f8; border-radius:12px; padding:18px; }
-    .modalimg img { max-width:100%; max-height:60vh; object-fit:contain; }
-    .modalurl { margin-top:12px; color:var(--muted); font-size:.78rem; overflow-wrap:anywhere; }
-    @media(max-width:760px) {
-      .controls { grid-template-columns:1fr 1fr; }
-      .controls input { grid-column:1/-1; }
-      .controls button { grid-column:1/-1; }
-      .wrap { width:min(100% - 24px,1440px); }
-      header { padding-top:30px; }
-      .grid { grid-template-columns:repeat(auto-fill,minmax(145px,1fr)); gap:10px; }
-      .preview { height:112px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="Search and browse channel logos with country, language and EPG matching metadata.">
+<title>World Channel Logos · ZYCROD</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1120;--panel:#142139;--line:#30415c;--txt:#edf3ff;--muted:#9aabc4;--a:#70adff;--good:#65d6a5;--warn:#f2c36b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1a2b49,#0b1120 48rem);color:var(--txt);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{width:min(1480px,calc(100% - 30px));margin:auto}
+header{padding:36px 0 22px}.eyebrow{color:#8bdbca;font-size:.75rem;font-weight:800;letter-spacing:.15em}h1{font-size:clamp(2rem,5vw,3.2rem);margin:8px 0;line-height:1.05;letter-spacing:-.04em}.intro{color:var(--muted);max-width:900px;margin:0}
+.bar{position:sticky;top:0;z-index:5;background:#0b1120ed;backdrop-filter:blur(12px);border-block:1px solid var(--line);padding:12px 0}.controls{display:grid;grid-template-columns:minmax(200px,1fr) 190px 190px 135px auto auto;gap:8px}
+input,select,button{min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--txt);font:inherit;padding:0 11px}input,select{min-width:0}button{cursor:pointer;font-weight:700}button:hover{border-color:var(--a)}button.primary{background:var(--a);color:#071426;border-color:var(--a)}
+.status{display:flex;gap:18px;flex-wrap:wrap;padding:16px 0 10px;color:var(--muted)}.status strong{color:var(--txt)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--warn);margin-right:7px}.dot.ok{background:var(--good)}.dot.bad{background:#ff7777}
+.letters{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 18px}.letters button{min-width:33px;min-height:31px;padding:0 8px;color:var(--muted)}.letters .active{background:var(--a);color:#071426}.head{margin:7px 0 14px}.head h2{margin:0}.head p{margin:3px 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px;padding-bottom:40px}.card{background:linear-gradient(150deg,#192943,#111b2c);border:1px solid var(--line);border-radius:14px;padding:11px;display:flex;flex-direction:column;gap:8px;min-width:0}.preview{height:115px;background:#f0f3f8;border-radius:9px;display:grid;place-items:center;cursor:zoom-in;overflow:hidden}.preview img{max-width:92%;max-height:102px;object-fit:contain}.name{font-weight:750;overflow-wrap:anywhere}.meta{font-size:.77rem;color:var(--muted);overflow-wrap:anywhere}.chips{display:flex;gap:5px;flex-wrap:wrap}.chip{font-size:.67rem;border:1px solid #405777;border-radius:20px;padding:2px 7px;color:#c9dcf7}.chip.inferred{border-color:#806331;color:#f2d69b}.actions{display:flex;gap:6px;margin-top:auto}.actions button{flex:1;min-height:34px;font-size:.78rem;padding:0 7px}
+.empty,.error{grid-column:1/-1;padding:28px;text-align:center;border:1px dashed var(--line);border-radius:13px;color:var(--muted)}.error{color:#ffbaba}footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);font-size:.82rem}
+.modal{position:fixed;inset:0;z-index:10;display:none;place-items:center;padding:14px;background:#000c}.modal.open{display:grid}.box{width:min(940px,100%);max-height:95vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px}.mhead{display:flex;justify-content:space-between;gap:10px;align-items:center}.mimg{margin:12px 0;background:#f0f3f8;border-radius:10px;min-height:110px;display:grid;place-items:center;padding:10px}.mimg img{max-width:100%;max-height:170px;object-fit:contain}.url{font-size:.73rem;color:var(--muted);overflow-wrap:anywhere;margin:9px 0}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.field{display:flex;flex-direction:column;gap:4px}.field label{font-size:.74rem;color:var(--muted)}.field input,.field select{min-height:37px;font-size:.86rem}.wide{grid-column:1/-1}.help{font-size:.76rem;color:var(--muted)}.mactions{display:flex;gap:8px;flex-wrap:wrap}.mactions button{min-height:38px}.tagline{font-size:.75rem;color:var(--muted)}
+@media(max-width:1000px){.controls{grid-template-columns:1fr 1fr 1fr}.controls input{grid-column:span 2}}@media(max-width:800px){.fields{grid-template-columns:1fr 1fr}}@media(max-width:520px){.fields{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card{padding:8px}.preview{height:90px}.controls{grid-template-columns:1fr 1fr}.controls input{grid-column:1/-1}}
+</style>
 </head>
 <body>
-  <header class="wrap">
-    <div class="eyebrow">PNG Logos World Channels</div>
-    <h1>World Channel Logos</h1>
-    <p class="intro">Browse the collection, find a channel logo and copy its direct image URL for websites, apps and IPTV playlists.</p>
-  </header>
-
-  <div class="toolbar">
-    <div class="wrap controls">
-      <input id="search" type="search" placeholder="Search channel or filename…" autocomplete="off" aria-label="Search logos">
-      <select id="folderFilter" aria-label="Filter by folder"><option value="">All folders</option></select>
-      <select id="typeFilter" aria-label="Filter by image type">
-        <option value="">All image types</option><option value="png">PNG</option><option value="jpg">JPG / JPEG</option><option value="webp">WebP</option><option value="svg">SVG</option><option value="gif">GIF</option>
-      </select>
-      <button id="reset" type="button">Reset filters</button>
-    </div>
-  </div>
-
-  <main class="wrap">
-    <div class="statusbar">
-      <span class="status"><span id="statusDot" class="dot"></span><span id="statusText">Connecting to GitHub…</span></span>
-      <span><strong id="totalCount">—</strong> logos found</span>
-      <span><strong id="shownCount">0</strong> shown</span>
-    </div>
-    <nav id="letters" class="letters" aria-label="Browse alphabetically"></nav>
-    <div class="sectionhead">
-      <div><h2 id="resultsTitle">All channel logos</h2><p id="resultsSub">Loading image files from the repository…</p></div>
-    </div>
-    <div id="gallery" class="grid">
-      <div class="empty">Loading your channel logo collection…</div>
-    </div>
-  </main>
-
-  <footer><div class="wrap">Images are served directly from this GitHub repository. Copy an image URL to use it as a logo reference, including an IPTV <code>tvg-logo</code> value.</div></footer>
-
-  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-label="Logo preview">
-    <div class="modalbox">
-      <div class="modalhead"><strong id="modalTitle">Logo preview</strong><button id="closeModal" class="small" type="button">Close ✕</button></div>
-      <div class="modalimg"><img id="modalImage" alt=""></div>
-      <div id="modalUrl" class="modalurl"></div>
-      <div class="actions"><button id="modalCopy" class="primary" type="button">Copy direct image URL</button><button id="modalOpen" type="button">Open image</button></div>
-    </div>
-  </div>
-
-  <script>
-  (() => {
-    "use strict";
-    const OWNER = "NICO998877";
-    const REPO = "png-logos-world-channels";
-    const BRANCH = "main";
-    const API = `https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`;
-    const RAW_BASE = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/`;
-    const IMAGE_EXTENSIONS = new Set(["png","jpg","jpeg","webp","gif","svg","avif","bmp","ico"]);
-    const $ = id => document.getElementById(id);
-    const state = { files: [], letter: "", modalUrl: "" };
-
-    function encodePath(path) {
-      return path.split("/").map(part => encodeURIComponent(part)).join("/");
-    }
-    function imageUrl(path) { return RAW_BASE + encodePath(path); }
-    function extension(path) {
-      const match = path.toLowerCase().match(/\.([a-z0-9]+)$/);
-      return match ? match[1] : "";
-    }
-    function fileName(path) {
-      return path.split("/").pop().replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim();
-    }
-    function folderName(path) {
-      const parts = path.split("/");
-      return parts.length > 1 ? parts.slice(0,-1).join("/") : "Repository root";
-    }
-    function firstLetter(name) {
-      const c = name.trim().charAt(0).toUpperCase();
-      return /[A-Z]/.test(c) ? c : "#";
-    }
-    function setStatus(message, kind="") {
-      $("statusText").textContent = message;
-      $("statusDot").className = "dot" + (kind ? " " + kind : "");
-    }
-    function escapeHtml(value) {
-      return String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-    }
-    async function copyText(value, button) {
-      const original = button.textContent;
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(value);
-        } else {
-          const area = document.createElement("textarea");
-          area.value = value; area.style.position = "fixed"; area.style.opacity = "0";
-          document.body.appendChild(area); area.select();
-          const ok = document.execCommand("copy"); area.remove();
-          if (!ok) throw new Error("Clipboard unavailable");
-        }
-        button.textContent = "Copied ✓";
-      } catch (error) {
-        button.textContent = "Copy failed";
-        window.prompt("Copy this image URL:", value);
-      }
-      setTimeout(() => { button.textContent = original; }, 1500);
-    }
-    function populateFolders() {
-      const folders = [...new Set(state.files.map(f => f.folder))].sort((a,b) => a.localeCompare(b));
-      $("folderFilter").innerHTML = '<option value="">All folders</option>' +
-        folders.map(folder => `<option value="${escapeHtml(folder)}">${escapeHtml(folder)}</option>`).join("");
-    }
-    function populateLetters() {
-      const letters = ["All", "#", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
-      $("letters").innerHTML = letters.map(letter =>
-        `<button type="button" data-letter="${letter === "All" ? "" : letter}" class="${state.letter === (letter === "All" ? "" : letter) ? "active" : ""}">${letter}</button>`
-      ).join("");
-    }
-    function filteredFiles() {
-      const query = $("search").value.trim().toLowerCase();
-      const folder = $("folderFilter").value;
-      const type = $("typeFilter").value;
-      return state.files.filter(file => {
-        const matchesQuery = !query || file.name.toLowerCase().includes(query) ||
-          file.path.toLowerCase().includes(query) || file.folder.toLowerCase().includes(query);
-        const matchesFolder = !folder || file.folder === folder;
-        const matchesType = !type || (type === "jpg" ? ["jpg","jpeg"].includes(file.ext) : file.ext === type);
-        const matchesLetter = !state.letter || firstLetter(file.name) === state.letter;
-        return matchesQuery && matchesFolder && matchesType && matchesLetter;
-      });
-    }
-    function openModal(file) {
-      const url = imageUrl(file.path);
-      state.modalUrl = url;
-      $("modalTitle").textContent = file.name;
-      $("modalImage").src = url;
-      $("modalImage").alt = file.name;
-      $("modalUrl").textContent = url;
-      $("modal").classList.add("open");
-    }
-    function render() {
-      const files = filteredFiles();
-      $("shownCount").textContent = files.length.toLocaleString();
-      $("resultsTitle").textContent = state.letter ? `Logos: ${state.letter}` : "All channel logos";
-      $("resultsSub").textContent = `${files.length.toLocaleString()} matching image${files.length === 1 ? "" : "s"}`;
-      if (!files.length) {
-        $("gallery").innerHTML = '<div class="empty" style="grid-column:1/-1">No logos match these filters. Try another search or reset the filters.</div>';
-        return;
-      }
-      $("gallery").innerHTML = files.map((file, index) => {
-        const url = imageUrl(file.path);
-        return `<article class="card">
-          <div class="preview" data-preview="${index}" title="Click to preview"><img loading="lazy" src="${url}" alt="${escapeHtml(file.name)}" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','<span style=&quot;color:#68758a;font-size:12px&quot;>Preview unavailable</span>')"></div>
-          <div class="filename" title="${escapeHtml(file.name)}">${escapeHtml(file.name)}</div>
-          <div class="folder">${escapeHtml(file.folder)} · ${file.ext.toUpperCase()}</div>
-          <div class="actions"><button class="small primary" type="button" data-copy="${index}">Copy URL</button><button class="small" type="button" data-open="${index}">Open</button></div>
-        </article>`;
-      }).join("");
-      $("gallery").querySelectorAll("[data-preview],[data-open]").forEach(el => {
-        el.addEventListener("click", () => openModal(files[Number(el.dataset.preview ?? el.dataset.open)]));
-      });
-      $("gallery").querySelectorAll("[data-copy]").forEach(button => {
-        button.addEventListener("click", () => copyText(imageUrl(files[Number(button.dataset.copy)].path), button));
-      });
-    }
-    async function loadRepository() {
-      setStatus("Loading repository image list…");
-      try {
-        const response = await fetch(API, { headers: { "Accept": "application/vnd.github+json" } });
-        if (!response.ok) {
-          if (response.status === 403 || response.status === 429) throw new Error("GitHub API rate limit reached. Please refresh in a little while.");
-          throw new Error(`GitHub returned HTTP ${response.status}.`);
-        }
-        const data = await response.json();
-        if (!Array.isArray(data.tree)) throw new Error("GitHub did not return the repository file list.");
-        state.files = data.tree
-          .filter(item => item.type === "blob" && IMAGE_EXTENSIONS.has(extension(item.path)))
-          .map(item => ({ path:item.path, name:fileName(item.path), folder:folderName(item.path), ext:extension(item.path) }))
-          .sort((a,b) => a.name.localeCompare(b.name));
-        $("totalCount").textContent = state.files.length.toLocaleString();
-        populateFolders(); populateLetters(); render();
-        setStatus(`Connected · ${state.files.length.toLocaleString()} image files loaded`, "ok");
-        if (data.truncated) $("resultsSub").textContent += " (GitHub returned a truncated file listing; some files may be missing.)";
-        if (!state.files.length) $("gallery").innerHTML = '<div class="empty" style="grid-column:1/-1">No supported image files were found. Check that your logo files are committed to the main branch.</div>';
-      } catch (error) {
-        setStatus("Could not load repository", "bad");
-        $("gallery").innerHTML = `<div class="error" style="grid-column:1/-1"><strong>Unable to load the logo collection.</strong><br>${escapeHtml(error.message)}<br><br>Make sure the repository is public and the GitHub Pages site can reach the GitHub API. You can also try refreshing the page.</div>`;
-        $("resultsSub").textContent = "Repository file list unavailable";
-      }
-    }
-
-    $("search").addEventListener("input", render);
-    $("folderFilter").addEventListener("change", render);
-    $("typeFilter").addEventListener("change", render);
-    $("letters").addEventListener("click", event => {
-      const button = event.target.closest("button[data-letter]");
-      if (!button) return;
-      state.letter = button.dataset.letter;
-      populateLetters(); render();
-    });
-    $("reset").addEventListener("click", () => {
-      $("search").value = ""; $("folderFilter").value = ""; $("typeFilter").value = "";
-      state.letter = ""; populateLetters(); render();
-    });
-    $("closeModal").addEventListener("click", () => $("modal").classList.remove("open"));
-    $("modal").addEventListener("click", event => { if (event.target === $("modal")) $("modal").classList.remove("open"); });
-    $("modalCopy").addEventListener("click", () => copyText(state.modalUrl, $("modalCopy")));
-    $("modalOpen").addEventListener("click", () => window.open(state.modalUrl, "_blank", "noopener"));
-    document.addEventListener("keydown", event => { if (event.key === "Escape") $("modal").classList.remove("open"); });
-    loadRepository();
-  })();
-  </script>
-</body>
-</html>
+<header class="wrap"><div class="eyebrow">ZYCROD · CHANNEL ASSET LIBRARY</div><h1>World Channel Logos</h1><p class="intro">Search and browse your channel logos, review country and language hints, maintain EPG aliases and XMLTV ID candidates, and export a structured metadata manifest for your IPTV player.</p></header>
+<div class="bar"><div class="wrap controls">
+<input id="q" type="search" placeholder="Search channel, country, alias, prefix or XMLTV ID…" aria-label="Search">
+<select id="folder"><option value="">All folders</option></select>
+<select id="country"><option value="">All identified countries</option></select>
+<select id="ext"><option value="">All formats</option><option value="png">PNG</option><option value="jpg">JPG/JPEG</option><option value="webp">WebP</option><option value="svg">SVG</option><option value="gif">GIF</option></select>
+<button id="reset">Reset</button><button id="export" class="primary">Export metadata.json</button>
+</div></div>
+<main class="wrap">
+<div class="status"><span><i id="dot" class="dot"></i><span id="status">Connecting to GitHub…</span></span><span><strong id="total">—</strong> images</span><span><strong id="shown">0</strong> shown</span><span><strong id="tagged">0</strong> country-tagged</span><span><strong id="reviewed">0</strong> reviewed</span></div>
+<nav id="letters" class="letters" aria-label="Alphabetical filter"></nav>
+<div class="head"><h2 id="heading">All channel logos</h2><p id="sub">Loading repository images…</p></div>
+<div id="gallery" class="grid"><div class="empty">Loading repository…</div></div>
+</main>
+<footer><div class="wrap">Country, calling-code, language and XMLTV values inferred from filenames are suggestions, not verified broadcaster facts. Review them before relying on them for EPG matching. Export <code>logos-metadata.json</code> and upload it to the repository root to share reviewed metadata across devices.</div></footer>
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-label="Logo metadata"><div class="box">
+<div class="mhead"><strong id="mtitle">Logo metadata</strong><button id="close">Close ✕</button></div><div class="mimg"><img id="mimage" alt=""></div><div id="murl" class="url"></div>
+<div class="fields">
+<div class="field"><label for="name">Channel name</label><input id="name"></div>
+<div class="field"><label for="cname">Country / territory</label><input id="cname" list="countryNames" placeholder="United Kingdom"></div>
+<div class="field"><label for="ccode">ISO country code (2 letters)</label><input id="ccode" maxlength="2" placeholder="GB"></div>
+<div class="field"><label for="calling">International calling prefix</label><input id="calling" placeholder="+44"></div>
+<div class="field"><label for="tld">Country internet suffix</label><input id="tld" placeholder=".uk"></div>
+<div class="field"><label for="language">Primary language(s)</label><input id="language" placeholder="English"></div>
+<div class="field"><label for="kind">Channel type</label><select id="kind"><option value="tv">TV</option><option value="radio">Radio</option><option value="unknown">Unknown</option></select></div>
+<div class="field"><label for="quality">Broadcast / logo variant</label><select id="quality"><option value="">Unspecified</option><option>SD</option><option>HD</option><option>Full HD</option><option>4K / UHD</option><option>Radio</option></select></div>
+<div class="field"><label for="timezone">Time zone</label><input id="timezone" placeholder="Europe/London"></div>
+<div class="field wide"><label for="aliases">EPG / channel aliases (comma-separated)</label><input id="aliases" placeholder="BBC One, BBC1, BBC One HD"></div>
+<div class="field wide"><label for="xmltv">XMLTV ID candidates (comma-separated)</label><input id="xmltv" placeholder="bbc1.uk, BBCOne.uk"></div>
+<div class="field"><label for="network">Network / broadcaster</label><input id="network" placeholder="BBC"></div>
+<div class="field"><label for="region">Region / market</label><input id="region" placeholder="London / UK-wide"></div>
+<div class="field"><label for="genres">Genres (comma-separated)</label><input id="genres" placeholder="News, General"></div>
+<div class="field wide"><label for="notes">Notes / additional matching hints</label><input id="notes" placeholder="Regional feed, alternate branding, language variants…"></div>
+</div>
+<p class="help">Saving marks this record as manually reviewed in this browser. Export the manifest to preserve edits in GitHub. XMLTV ID candidates are generated guesses unless you verify them against your EPG source.</p>
+<div class="mactions"><button id="save" class="primary">Save metadata</button><button id="copy">Copy logo URL</button><button id="copyRecord">Copy metadata JSON</button><button id="open">Open image</button></div>
+</div></div><datalist id="countryNames"></datalist>
+<script>
+(()=>{'use strict';
+const OWNER='NICO998877',REPO='png-logos-world-channels',BRANCH='main';
+const API=`https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`,RAW=`https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/`,MANIFEST=RAW+'logos-metadata.json';
+const EXTS=new Set(['png','jpg','jpeg','webp','gif','svg','avif','bmp','ico']);
+const $=id=>document.getElementById(id),S={files:[],letter:'',active:null,manual:{},manifest:{}};
+// Country metadata: ISO alpha-2, calling prefix, suggested main language(s), internet suffix.
+const C={
+us:['United States','+1','English','.us'],gb:['United Kingdom','+44','English','.uk'],uk:['United Kingdom','+44','English','.uk'],ie:['Ireland','+353','English','.ie'],ca:['Canada','+1','English / French','.ca'],au:['Australia','+61','English','.au'],nz:['New Zealand','+64','English','.nz'],
+al:['Albania','+355','Albanian','.al'],xk:['Kosovo','+383','Albanian / Serbian','.'],de:['Germany','+49','German','.de'],at:['Austria','+43','German','.at'],ch:['Switzerland','+41','German / French / Italian','.ch'],fr:['France','+33','French','.fr'],es:['Spain','+34','Spanish','.es'],pt:['Portugal','+351','Portuguese','.pt'],it:['Italy','+39','Italian','.it'],nl:['Netherlands','+31','Dutch','.nl'],be:['Belgium','+32','Dutch / French / German','.be'],lu:['Luxembourg','+352','Luxembourgish / French / German','.lu'],
+gr:['Greece','+30','Greek','.gr'],cy:['Cyprus','+357','Greek / Turkish','.cy'],tr:['Turkey','+90','Turkish','.tr'],mt:['Malta','+356','Maltese / English','.mt'],hr:['Croatia','+385','Croatian','.hr'],ba:['Bosnia and Herzegovina','+387','Bosnian / Croatian / Serbian','.ba'],rs:['Serbia','+381','Serbian','.rs'],me:['Montenegro','+382','Montenegrin','.me'],mk:['North Macedonia','+389','Macedonian','.mk'],si:['Slovenia','+386','Slovenian','.si'],sk:['Slovakia','+421','Slovak','.sk'],cz:['Czechia','+420','Czech','.cz'],pl:['Poland','+48','Polish','.pl'],hu:['Hungary','+36','Hungarian','.hu'],ro:['Romania','+40','Romanian','.ro'],bg:['Bulgaria','+359','Bulgarian','.bg'],md:['Moldova','+373','Romanian','.md'],ua:['Ukraine','+380','Ukrainian','.ua'],ru:['Russia','+7','Russian','.ru'],by:['Belarus','+375','Belarusian / Russian','.by'],
+se:['Sweden','+46','Swedish','.se'],no:['Norway','+47','Norwegian','.no'],dk:['Denmark','+45','Danish','.dk'],fi:['Finland','+358','Finnish / Swedish','.fi'],is:['Iceland','+354','Icelandic','.is'],ee:['Estonia','+372','Estonian','.ee'],lv:['Latvia','+371','Latvian','.lv'],lt:['Lithuania','+370','Lithuanian','.lt'],
+br:['Brazil','+55','Portuguese','.br'],ar:['Argentina','+54','Spanish','.ar'],mx:['Mexico','+52','Spanish','.mx'],cl:['Chile','+56','Spanish','.cl'],co:['Colombia','+57','Spanish','.co'],pe:['Peru','+51','Spanish','.pe'],ve:['Venezuela','+58','Spanish','.ve'],uy:['Uruguay','+598','Spanish','.uy'],ec:['Ecuador','+593','Spanish','.ec'],cr:['Costa Rica','+506','Spanish','.cr'],pa:['Panama','+507','Spanish','.pa'],do:['Dominican Republic','+1','Spanish','.do'],cu:['Cuba','+53','Spanish','.cu'],
+in:['India','+91','Hindi / English','.in'],pk:['Pakistan','+92','Urdu / English','.pk'],bd:['Bangladesh','+880','Bengali','.bd'],lk:['Sri Lanka','+94','Sinhala / Tamil','.lk'],np:['Nepal','+977','Nepali','.np'],cn:['China','+86','Chinese','.cn'],hk:['Hong Kong','+852','Chinese / English','.hk'],tw:['Taiwan','+886','Chinese','.tw'],jp:['Japan','+81','Japanese','.jp'],kr:['South Korea','+82','Korean','.kr'],th:['Thailand','+66','Thai','.th'],vn:['Vietnam','+84','Vietnamese','.vn'],id:['Indonesia','+62','Indonesian','.id'],my:['Malaysia','+60','Malay','.my'],sg:['Singapore','+65','English / Malay / Mandarin / Tamil','.sg'],ph:['Philippines','+63','Filipino / English','.ph'],
+il:['Israel','+972','Hebrew / Arabic','.il'],sa:['Saudi Arabia','+966','Arabic','.sa'],ae:['United Arab Emirates','+971','Arabic','.ae'],qa:['Qatar','+974','Arabic','.qa'],kw:['Kuwait','+965','Arabic','.kw'],eg:['Egypt','+20','Arabic','.eg'],ma:['Morocco','+212','Arabic / Amazigh','.ma'],dz:['Algeria','+213','Arabic / Amazigh','.dz'],tn:['Tunisia','+216','Arabic','.tn'],za:['South Africa','+27','Zulu / Xhosa / Afrikaans / English','.za'],ng:['Nigeria','+234','English','.ng'],gh:['Ghana','+233','English','.gh'],ke:['Kenya','+254','Swahili / English','.ke'],tz:['Tanzania','+255','Swahili / English','.tz'],ug:['Uganda','+256','English / Swahili','.ug']};
+const codeAlias={uk:'gb'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ext=p=>(p.match(/\.([^.]+)$/)?.[1]||'').toLowerCase(),base=p=>p.split('/').pop().replace(/\.[^.]+$/,''),folder=p=>p.includes('/')?p.split('/').slice(0,-1).join('/'):'Repository root';
+const slug=s=>s.toLowerCase().replace(/[_+]+/g,' ').replace(/[-.]+/g,' ').replace(/\s+/g,' ').trim(),imgUrl=p=>RAW+p.split('/').map(encodeURIComponent).join('/');
+function countryGuess(path){const tokens=base(path).toLowerCase().split(/[-_.\s]+/).filter(Boolean);for(let t of tokens.slice(-2).reverse()){t=codeAlias[t]||t;if(C[t])return t;}for(const d of path.toLowerCase().split('/')){const found=Object.keys(C).find(k=>d===k||d===C[k][0].toLowerCase().replace(/\s+/g,'-'));if(found)return found;}return '';}
+function inferred(f){const code=countryGuess(f.path),v=C[code]||[],name=f.name.replace(/[_-]+/g,' ').trim(),clean=slug(name);return{name,country:v[0]||'',countryCode:code.toUpperCase(),callingCode:v[1]||'',countryTld:v[3]||'',language:v[2]||'',channelType:/radio/i.test(f.path)?'radio':'tv',quality:'',timeZone:'',aliases:[...new Set([name,clean])],xmltvIdCandidates:code?[clean.replace(/\s/g,'')+'.'+(code==='gb'?'uk':code),clean.replace(/\s/g,'-')+'.'+(code==='gb'?'uk':code)]:[],network:'',region:'',genres:[],notes:'',metadataSource:code?'filename/folder inference':'unresolved',confidence:code?'low':'unknown'};}
+function meta(f){return{...inferred(f),...(S.manifest[f.path]||{}),...(S.manual[f.path]||{})};}
+function status(t,k=''){$('status').textContent=t;$('dot').className='dot'+(k?' '+k:'');}
+function filtered(){const q=$('q').value.toLowerCase().trim(),fo=$('folder').value,co=$('country').value,ex=$('ext').value;return S.files.filter(f=>{const m=meta(f),hay=[f.path,m.name,m.country,m.countryCode,m.callingCode,m.countryTld,m.language,m.network,m.region,...(m.aliases||[]),...(m.xmltvIdCandidates||[]),...(m.genres||[])].join(' ').toLowerCase(),first=(f.name.trim()[0]||'#').toUpperCase(),letter=/[A-Z]/.test(first)?first:'#';return(!q||hay.includes(q))&&(!fo||f.folder===fo)&&(!co||m.countryCode===co)&&(!ex||(ex==='jpg'?['jpg','jpeg'].includes(f.ext):f.ext===ex))&&(!S.letter||letter===S.letter);});}
+function copyText(value,btn){const old=btn.textContent;const fallback=()=>{const x=document.createElement('textarea');x.value=value;document.body.append(x);x.select();document.execCommand('copy');x.remove();btn.textContent='Copied ✓';};if(navigator.clipboard?.writeText)navigator.clipboard.writeText(value).then(()=>btn.textContent='Copied ✓').catch(fallback);else fallback();setTimeout(()=>btn.textContent=old,1400);}
+function render(){const files=filtered();$('shown').textContent=files.length.toLocaleString();$('heading').textContent=S.letter?'Logos: '+S.letter:'All channel logos';$('sub').textContent=files.length.toLocaleString()+' matching images · open Details to review or edit metadata';if(!files.length){$('gallery').innerHTML='<div class="empty">No matching logos. Try another search or reset.</div>';return;}
+$('gallery').innerHTML=files.map((f,i)=>{const m=meta(f),country=m.countryCode?`${esc(m.country)} · ${esc(m.countryCode)}`:'Country unknown';return `<article class="card"><div class="preview" data-detail="${i}"><img loading="lazy" src="${imgUrl(f.path)}" alt="${esc(m.name)}"></div><div class="name">${esc(m.name)}</div><div class="meta">${country}</div><div class="meta">${esc(m.callingCode||'No calling prefix')} · ${esc(m.language||'Language unknown')}</div><div class="chips"><span class="chip">${esc((m.channelType||'unknown').toUpperCase())}</span><span class="chip ${m.metadataSource==='manual'?'':'inferred'}">${m.metadataSource==='manual'?'REVIEWED':m.confidence==='low'?'INFERRED':'UNVERIFIED'}</span></div><div class="actions"><button class="primary" data-copy="${i}">Copy URL</button><button data-detail="${i}">Details</button></div></article>`;}).join('');
+$('gallery').querySelectorAll('[data-detail]').forEach(b=>b.addEventListener('click',()=>openDetails(files[Number(b.dataset.detail)])));$('gallery').querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copyText(imgUrl(files[Number(b.dataset.copy)].path),b)));}
+function fillFilters(){const folders=[...new Set(S.files.map(f=>f.folder))].sort(),countries=[...new Set(S.files.map(f=>meta(f).countryCode).filter(Boolean))].sort();$('folder').innerHTML='<option value="">All folders</option>'+folders.map(x=>`<option>${esc(x)}</option>`).join('');$('country').innerHTML='<option value="">All identified countries</option>'+countries.map(c=>`<option value="${c}">${esc(C[c.toLowerCase()]?.[0]||c)} (${c})</option>`).join('');$('countryNames').innerHTML=Object.values(C).map(v=>`<option value="${esc(v[0])}">`).join('');}
+function drawLetters(){const a=['All','#',...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];$('letters').innerHTML=a.map(x=>`<button data-letter="${x==='All'?'':x}" class="${S.letter===(x==='All'?'':x)?'active':''}">${x}</button>`).join('');}
+function openDetails(f){S.active=f;const m=meta(f);$('mtitle').textContent=f.name;$('mimage').src=imgUrl(f.path);$('murl').textContent=imgUrl(f.path);$('name').value=m.name||'';$('cname').value=m.country||'';$('ccode').value=m.countryCode||'';$('calling').value=m.callingCode||'';$('tld').value=m.countryTld||'';$('language').value=m.language||'';$('kind').value=m.channelType||'unknown';$('quality').value=m.quality||'';$('timezone').value=m.timeZone||'';$('aliases').value=(m.aliases||[]).join(', ');$('xmltv').value=(m.xmltvIdCandidates||[]).join(', ');$('network').value=m.network||'';$('region').value=m.region||'';$('genres').value=(m.genres||[]).join(', ');$('notes').value=m.notes||'';$('modal').classList.add('open');}
+function saveDetails(){const f=S.active;if(!f)return;const old=meta(f);S.manual[f.path]={...old,name:$('name').value.trim()||old.name,country:$('cname').value.trim(),countryCode:$('ccode').value.trim().toUpperCase(),callingCode:$('calling').value.trim(),countryTld:$('tld').value.trim(),language:$('language').value.trim(),channelType:$('kind').value,quality:$('quality').value,timeZone:$('timezone').value.trim(),aliases:$('aliases').value.split(',').map(x=>x.trim()).filter(Boolean),xmltvIdCandidates:$('xmltv').value.split(',').map(x=>x.trim()).filter(Boolean),network:$('network').value.trim(),region:$('region').value.trim(),genres:$('genres').value.split(',').map(x=>x.trim()).filter(Boolean),notes:$('notes').value.trim(),metadataSource:'manual',confidence:'reviewed'};localStorage.setItem('zycrod_logo_metadata_v1',JSON.stringify(S.manual));$('modal').classList.remove('open');fillFilters();$('reviewed').textContent=Object.keys(S.manual).length.toLocaleString();$('tagged').textContent=S.files.filter(x=>meta(x).countryCode).length.toLocaleString();render();}
+function exportManifest(){const logos={};for(const f of S.files){const m=meta(f);logos[f.path]={...m,logoUrl:imgUrl(f.path)};}const payload={schemaVersion:1,generatedAt:new Date().toISOString(),repository:`${OWNER}/${REPO}`,description:'Channel logo metadata for IPTV and EPG matching. Inferred values are suggestions and are not verified.',logos};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='logos-metadata.json';a.click();URL.revokeObjectURL(a.href);}
+async function load(){status('Loading repository image list…');try{const r=await fetch(API,{headers:{'Accept':'application/vnd.github+json'}});if(!r.ok)throw new Error(`GitHub API HTTP ${r.status}. Check repository public access or API rate limits.`);const data=await r.json();if(!Array.isArray(data.tree))throw new Error('GitHub did not return a repository file tree.');S.files=data.tree.filter(x=>x.type==='blob'&&EXTS.has(ext(x.path))).map(x=>({path:x.path,name:base(x.path),folder:folder(x.path),ext:ext(x.path)})).sort((a,b)=>a.name.localeCompare(b.name));try{const mr=await fetch(MANIFEST,{cache:'no-store'});if(mr.ok)S.manifest=(await mr.json()).logos||{};}catch(e){}try{S.manual=JSON.parse(localStorage.getItem('zycrod_logo_metadata_v1')||'{}');}catch(e){S.manual={};}$('total').textContent=S.files.length.toLocaleString();$('tagged').textContent=S.files.filter(f=>meta(f).countryCode).length.toLocaleString();$('reviewed').textContent=Object.keys(S.manual).length.toLocaleString();fillFilters();drawLetters();render();status(`Connected · ${S.files.length.toLocaleString()} image files loaded`,'ok');if(data.truncated)$('sub').textContent+=' · GitHub returned a truncated file list.';}catch(e){status('Could not load repository','bad');$('gallery').innerHTML=`<div class="error">${esc(e.message)}<br><br>Confirm the repository is public and try again.</div>`;}}
+$('q').addEventListener('input',render);$('folder').addEventListener('change',render);$('country').addEventListener('change',render);$('ext').addEventListener('change',render);$('letters').addEventListener('click',e=>{const b=e.target.closest('[data-letter]');if(!b)return;S.letter=b.dataset.letter;drawLetters();render();});$('reset').addEventListener('click',()=>{$('q').value='';$('folder').value='';$('country').value='';$('ext').value='';S.letter='';drawLetters();render();});$('export').addEventListener('click',exportManifest);$('save').addEventListener('click',saveDetails);$('close').addEventListener('click',()=>$('modal').classList.remove('open'));$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').classList.remove('open');});$('copy').addEventListener('click',()=>S.active&&copyText(imgUrl(S.active.path),$('copy')));$('copyRecord').addEventListener('click',()=>{if(S.active){const m={...meta(S.active),path:S.active.path,logoUrl:imgUrl(S.active.path)};copyText(JSON.stringify(m,null,2),$('copyRecord'));}});$('open').addEventListener('click',()=>S.active&&window.open(imgUrl(S.active.path),'_blank','noopener'));document.addEventListener('keydown',e=>{if(e.key==='Escape')$('modal').classList.remove('open');});
+$('cname').addEventListener('change',()=>{const found=Object.entries(C).find(([k,v])=>v[0].toLowerCase()===$('cname').value.trim().toLowerCase());if(found){$('ccode').value=found[0].toUpperCase();$('calling').value=found[1][1];$('tld').value=found[1][3];if(!$('language').value)$('language').value=found[1][2];}});$('ccode').addEventListener('change',()=>{const v=C[$('ccode').value.trim().toLowerCase()];if(v){if(!$('cname').value)$('cname').value=v[0];if(!$('calling').value)$('calling').value=v[1];if(!$('tld').value)$('tld').value=v[3];if(!$('language').value)$('language').value=v[2];}});load();
+})();
+</script>
+</body></html>
